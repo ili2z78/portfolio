@@ -1,0 +1,14 @@
+# Dépendances et build
+node_modules/
+dist/
+
+# Secrets : seul le modèle .env.example est versionné
+.env
+.env.*
+!.env.example
+
+# Logs, OS, éditeur
+*.log
+.DS_Store
+Thumbs.db
+.idea/
