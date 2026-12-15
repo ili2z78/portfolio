@@ -41,7 +41,7 @@ export const experiences = [
     city: 'Bures-sur-Yvette',
     dates: 'Avr. à juil. 2026',
     role: 'Stage en développement web et DevOps',
-    detail: "Refonte de sites de clients, mise en place d'un pipeline CI/CD, déploiement sur Hostinger et suivi des mises en production.",
+    detail: "Refonte de sites de clients, mise en place d'un pipeline CI/CD, déploiement sur Hostinger et suivi des mises en production. Participation à un projet confidentiel du dirigeant : dossier d'investissement et recherche d'investisseurs.",
     tech: ['JavaScript', 'React', 'Node', 'PHP', 'CI/CD'],
   },
   {
@@ -53,6 +53,14 @@ export const experiences = [
     tech: ['JavaScript', 'React', 'Node', 'PHP'],
   },
   {
+    place: 'EFREI',
+    city: 'Villejuif',
+    dates: '2024 à 2026',
+    role: 'Bachelor Développement Web et Applications, 2 années validées',
+    detail: "Développement front-end et back-end, création d'applications web et mobiles, pratiques DevOps.",
+    tech: ['Vue', 'Node', 'Express', 'MongoDB'],
+  },
+  {
     place: 'La Centrale',
     city: 'Paris',
     dates: 'Avr. à juil. 2024',
@@ -61,11 +69,12 @@ export const experiences = [
     tech: [],
   },
   {
-    place: 'EFREI',
-    city: 'Villejuif',
-    role: '2 ans de développement web',
-    detail: "Développement front-end et back-end, création d'applications web et mobiles, pratiques DevOps.",
-    tech: ['Vue', 'Node', 'Express', 'MongoDB'],
+    place: 'Lycée de la Vallée de Chevreuse',
+    city: 'Gif-sur-Yvette',
+    dates: '2023',
+    role: 'Bac général',
+    detail: 'Spécialités Mathématiques, NSI et SES.',
+    tech: [],
   },
   {
     place: 'Orange',
