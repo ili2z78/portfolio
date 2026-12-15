@@ -18,11 +18,63 @@ export const stages = [
 ]
 
 export const experiences = [
-  { place: 'CA-GIP', role: 'Alternance DevOps, équipe CI/CD', tech: ['GitLab CI', 'Python', 'AWS'], current: true },
-  { place: 'ESGI', role: 'Bachelor Ingénierie DevOps, 3e année', tech: [], current: true },
-  { place: 'Oliphant', role: 'Stage', tech: ['JavaScript', 'React', 'Node', 'PHP', 'CI/CD'] },
-  { place: 'La Centrale', role: 'Stage', tech: [] },
-  { place: 'EFREI', role: '2 ans de développement web', tech: ['Vue', 'Node', 'Express', 'MongoDB'] },
+  {
+    place: 'CA-GIP',
+    city: 'Guyancourt',
+    dates: 'Depuis oct. 2026',
+    role: 'Alternance DevOps, équipe CI/CD',
+    detail: 'Pipelines CI/CD sous GitLab, automatisation en Python, déploiements sur AWS et participation aux mises en production.',
+    tech: ['GitLab CI', 'Python', 'AWS'],
+    current: true,
+  },
+  {
+    place: 'ESGI',
+    city: 'Paris',
+    dates: 'Depuis 2026',
+    role: 'Bachelor Ingénierie DevOps, 3e année',
+    detail: 'Formation en alternance : cloud, automatisation, CI/CD, administration systèmes et réseaux.',
+    tech: [],
+    current: true,
+  },
+  {
+    place: 'Oliphant',
+    city: 'Bures-sur-Yvette',
+    dates: 'Avr. à juil. 2026',
+    role: 'Stage en développement web et DevOps',
+    detail: "Refonte de sites de clients, mise en place d'un pipeline CI/CD, déploiement sur Hostinger et suivi des mises en production.",
+    tech: ['JavaScript', 'React', 'Node', 'PHP', 'CI/CD'],
+  },
+  {
+    place: 'Oliphant',
+    city: 'Bures-sur-Yvette',
+    dates: 'Avr. à juil. 2025',
+    role: 'Stage en développement web',
+    detail: 'Sites web pour des clients, traitement de tickets et premiers pas côté Ops : déploiement, mise en production et CI/CD.',
+    tech: ['JavaScript', 'React', 'Node', 'PHP'],
+  },
+  {
+    place: 'La Centrale',
+    city: 'Paris',
+    dates: 'Avr. à juil. 2024',
+    role: 'Stage en développement front-end et back-end',
+    detail: "Gestion d'incidents, refonte de pages, mise en production d'applications et maintenance d'outils utilisés en entreprise.",
+    tech: [],
+  },
+  {
+    place: 'EFREI',
+    city: 'Villejuif',
+    role: '2 ans de développement web',
+    detail: "Développement front-end et back-end, création d'applications web et mobiles, pratiques DevOps.",
+    tech: ['Vue', 'Node', 'Express', 'MongoDB'],
+  },
+  {
+    place: 'Orange',
+    city: 'Guyancourt',
+    dates: 'Déc. 2019',
+    role: "Stage d'observation de 3e",
+    detail: "Une semaine à découvrir le matériel informatique et les métiers de la tech. C'est ce stage qui m'a donné envie de travailler dans l'informatique.",
+    tech: [],
+  },
 ]
 
 export const stack = [

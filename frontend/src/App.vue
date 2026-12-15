@@ -39,7 +39,10 @@ const goal = ref(null)
 
     <StageSection id="contact" title="On en parle ?" class="!mb-16">
       <p class="max-w-xl text-xl leading-relaxed text-mist">Mon code est sur GitHub, et c'est aussi là qu'on peut me trouver.</p>
-      <a :href="profile.github" target="_blank" rel="noopener" class="mt-8 inline-block bg-chalk px-6 py-4 font-semibold text-pitch transition-colors hover:bg-run">Voir mon GitHub</a>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a :href="profile.github" target="_blank" rel="noopener" class="bg-chalk px-6 py-4 font-semibold text-pitch transition-colors hover:bg-run">Voir mon GitHub</a>
+        <a href="/cv.pdf" download="CV-Ilian-Arichi.pdf" class="border border-mist/50 px-6 py-4 font-semibold transition-colors hover:border-chalk">Télécharger mon CV</a>
+      </div>
       <template #after><GoalNet ref="goal" /></template>
     </StageSection>
 
