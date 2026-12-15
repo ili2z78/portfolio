@@ -1,29 +1,48 @@
 <script setup>
-import { onMounted, ref } from 'vue'
-import gsap from 'gsap'
+import { ref } from 'vue'
+import { profile } from './data/profile'
+import ExperienceList from './components/ExperienceList.vue'
+import GoalNet from './components/GoalNet.vue'
+import HeroSection from './components/HeroSection.vue'
+import PipelineLine from './components/PipelineLine.vue'
+import RoadmapBoard from './components/RoadmapBoard.vue'
+import StackList from './components/StackList.vue'
+import StageSection from './components/StageSection.vue'
+import TheHeader from './components/TheHeader.vue'
 
-const apiStatus = ref('connexion…')
-const hero = ref(null)
-
-onMounted(async () => {
-  gsap.from(hero.value.children, { y: 30, opacity: 0, duration: 0.8, stagger: 0.15 })
-
-  try {
-    const res = await fetch('/api/health')
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    apiStatus.value = (await res.json()).status
-  } catch {
-    apiStatus.value = 'hors ligne'
-  }
-})
+const goal = ref(null)
 </script>
 
 <template>
-  <main class="grid min-h-screen place-items-center bg-slate-950 text-slate-100">
-    <div ref="hero" class="px-6 text-center">
-      <h1 class="text-5xl font-bold">Ilian Arichi</h1>
-      <p class="mt-4 text-lg text-slate-400">Alternant DevOps · Portfolio en construction</p>
-      <p class="mt-8 font-mono text-sm text-emerald-400">API : {{ apiStatus }}</p>
-    </div>
+  <TheHeader />
+  <main class="relative flow-root overflow-x-clip">
+    <HeroSection />
+
+    <StageSection id="profil" title="Du code à la livraison">
+      <div class="max-w-2xl space-y-5 text-xl leading-relaxed md:text-2xl md:leading-relaxed">
+        <p>J'ai commencé par construire des applications web. Aujourd'hui, je travaille sur ce qui les amène en production.</p>
+        <p class="text-mist">Chez CA-GIP, je suis dans l'équipe CI/CD : GitLab CI, Python et AWS. Mon passé de développeur m'aide à comprendre ceux qui utilisent ces pipelines.</p>
+      </div>
+    </StageSection>
+
+    <StageSection id="parcours" title="Parcours" right>
+      <ExperienceList />
+    </StageSection>
+
+    <StageSection id="stack" title="Mes outils">
+      <StackList />
+    </StageSection>
+
+    <StageSection id="projet" title="Ce site est aussi un projet DevOps" right>
+      <RoadmapBoard />
+    </StageSection>
+
+    <StageSection id="contact" title="On en parle ?" class="!mb-16">
+      <p class="max-w-xl text-xl leading-relaxed text-mist">Mon code est sur GitHub, et c'est aussi là qu'on peut me trouver.</p>
+      <a :href="profile.github" target="_blank" rel="noopener" class="mt-8 inline-block bg-chalk px-6 py-4 font-semibold text-pitch transition-colors hover:bg-run">Voir mon GitHub</a>
+      <template #after><GoalNet ref="goal" /></template>
+    </StageSection>
+
+    <PipelineLine @goal="goal.score()" />
   </main>
 </template>

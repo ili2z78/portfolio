@@ -1,1 +1,55 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  --font-sans: 'Archivo Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+
+  --color-pitch: #0b1e17;
+  --color-turf: #0e241b;
+  --color-chalk: #eff4ea;
+  --color-mist: #a3b8ab;
+  --color-seam: #2b4538;
+  --color-pass: #62e08f;
+  --color-run: #ffb52e;
+}
+
+@layer base {
+  html {
+    background: var(--color-pitch);
+    color: var(--color-chalk);
+    color-scheme: dark;
+  }
+
+  /* Bandes de tonte du terrain */
+  body {
+    background: repeating-linear-gradient(var(--color-pitch) 0 180px, var(--color-turf) 180px 360px);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-run);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-run);
+    color: var(--color-pitch);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Titres : --w pilote la largeur des lettres (62 = étroit, 125 = large), GSAP l'anime */
+@utility display {
+  --w: 112;
+  font-weight: 850;
+  font-stretch: calc(var(--w) * 1%);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
