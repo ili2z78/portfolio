@@ -1,16 +1,14 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import gsap from 'gsap'
-import { anecdotes, GOALS, levels, SHOTS } from '../data/penaltys'
 import { netPath } from '../composables/net'
-import { GOAL, KEEPER, play, powerOf, SPOT } from '../composables/penalty'
+import { defend, dives, GOAL, goalsOf, KEEPER, myShot, powerOf, robotShot, SHOTS, SPOT, verdict } from '../composables/penalty'
 import { useGames } from '../composables/useGames'
 import { prefersReducedMotion } from '../composables/usePipeline'
-import FormationBoard from './FormationBoard.vue'
-import Icon from './Icon.vue'
 import ModalPanel from './ModalPanel.vue'
+import ShotMark from './ShotMark.vue'
 
-const { panel, cleared, goTo } = useGames()
+const { panel } = useGames()
 const reduced = prefersReducedMotion()
 
 const WIDTH = GOAL.right - GOAL.left
@@ -20,65 +18,80 @@ const START = { x: 300, y: 150 }
 const MIN_DRAG = 25 // en dessous, c'est un clic : il place la flèche sans tirer
 const shouts = { goal: 'BUT !', saved: 'Arrêté !', post: 'Poteau !', out: 'À côté !' }
 
-// On reprend au premier niveau pas encore réussi
-const index = ref(Math.min(cleared.value, levels.length - 1))
-const level = computed(() => levels[index.value])
-
-const phase = ref('aim') // aim : on vise | shot : le ballon part | result : après le tir | end : fin de la série
+const phase = ref('aim') // aim : je vise | dive : je choisis où plonger | shot : le ballon part | result | end
+const mine = ref([]) // résultats de mes tirs : goal, saved, post, out
+const robot = ref([]) // ceux du robot
+const lastOutcome = ref(null)
 const aim = reactive({ ...START })
-const shots = ref([]) // résultats de la série : goal, saved, post, out
-const wind = ref(0)
+const zone = ref(4) // où je plonge, dans dives
+const incoming = ref(null) // le tir du robot, déjà décidé
 const message = ref('')
-const goals = computed(() => shots.value.filter((shot) => shot === 'goal').length)
-const won = computed(() => goals.value >= GOALS)
+
+const ended = computed(() => verdict(mine.value, robot.value))
+const robotTurn = computed(() => phase.value === 'dive' || (phase.value !== 'aim' && incoming.value !== null))
 const power = computed(() => Math.round(powerOf(aim) * 100))
-const rewarded = computed(() => cleared.value > index.value)
-
-const field = ref(null)
-const ball = ref(null)
-const keeper = ref(null)
-const net = ref(null)
-const shout = ref(null)
-const reward = ref(null)
-let ctx
-let last = null
-let drag = null
-let opening
-
-const action = computed(() => ({ aim: 'Tirer', shot: 'Le ballon part', result: 'Tir suivant', end: won.value ? 'Rejouer ce niveau' : 'Retenter sa chance' })[phase.value])
+// Cinq cases, puis une de plus à chaque tour de mort subite
+const columns = computed(() => Math.max(SHOTS, mine.value.length, robot.value.length))
+const board = computed(() => [
+  { name: 'Vous', shots: mine.value },
+  { name: 'Robot', shots: robot.value },
+])
+const action = computed(() => ({ aim: 'Tirer', dive: 'Plonger', shot: 'Le ballon part', result: incoming.value ? 'À vous de tirer' : 'Au robot de tirer', end: 'Rejouer' })[phase.value])
 
 // La visée en mots, pour les lecteurs d'écran
-const aimText = computed(() => {
+const spoken = computed(() => {
+  if (phase.value === 'dive') return `Plongeon ${dives[zone.value].name}.`
+  if (phase.value !== 'aim') return ''
   const side = aim.x < 220 ? 'à gauche' : aim.x > 380 ? 'à droite' : 'au centre'
   const height = aim.y < GOAL.top ? 'au-dessus du but' : aim.y < 120 ? 'en haut' : aim.y < 190 ? 'à mi-hauteur' : 'en bas'
   return `Visée ${height}, ${side}. Puissance ${power.value} %.`
 })
-const windText = computed(() => (wind.value ? `Vent ${Math.abs(wind.value) > 55 ? 'fort' : 'léger'} vers la ${wind.value > 0 ? 'droite' : 'gauche'}` : ''))
 
-// --- Viser ---------------------------------------------------------------
+const field = ref(null)
+const ball = ref(null)
+const keeper = ref(null)
+const kicker = ref(null)
+const net = ref(null)
+const shout = ref(null)
+let ctx
+let last = null
+let drag = null
 
-const limit = gsap.utils.clamp
+const clamp = gsap.utils.clamp
 function moveAim(x, y) {
-  aim.x = limit(20, 580, x)
-  aim.y = limit(12, 300, y)
+  aim.x = clamp(20, 580, x)
+  aim.y = clamp(12, 300, y)
 }
+
+// --- Souris et doigt -------------------------------------------------------
 
 // Position du doigt ou de la souris dans le dessin
 function locate(event) {
   const box = field.value.getBoundingClientRect()
   return { x: ((event.clientX - box.left) / box.width) * 600, y: ((event.clientY - box.top) / box.height) * 400 }
 }
+function nearest(point) {
+  const distances = dives.map(({ x, y }) => Math.hypot(x - point.x, y - point.y))
+  return distances.indexOf(Math.min(...distances))
+}
 
 function onDown(event) {
-  if (event.button || phase.value === 'shot' || phase.value === 'end') return
-  if (phase.value === 'result') nextShot()
-  drag = { id: event.pointerId, from: locate(event), moved: false }
+  if (event.button) return
+  const point = locate(event)
+  if (phase.value === 'dive') {
+    if (point.y > GOAL.bottom + 10) return
+    zone.value = nearest(point)
+    return dive()
+  }
+  if (phase.value !== 'aim') return
+  drag = { id: event.pointerId, from: point, moved: false }
   field.value.setPointerCapture(event.pointerId)
 }
-// La flèche suit le geste, où qu'il commence sur le terrain
 function onMove(event) {
-  if (drag?.id !== event.pointerId) return
   const point = locate(event)
+  if (phase.value === 'dive' && event.pointerType === 'mouse' && point.y <= GOAL.bottom + 10) zone.value = nearest(point)
+  if (drag?.id !== event.pointerId) return
+  // La flèche suit le geste, où qu'il commence sur le terrain
   const [dx, dy] = [point.x - drag.from.x, point.y - drag.from.y]
   if (!drag.moved && Math.hypot(dx, dy) < MIN_DRAG) return
   drag.moved = true
@@ -87,45 +100,62 @@ function onMove(event) {
 function onUp(event) {
   if (drag?.id !== event.pointerId) return
   const { moved, from } = drag
+  const point = locate(event)
   drag = null
   if (!moved) moveAim(from.x, from.y)
   // Un geste ramené au point de départ annule le tir
-  else if (Math.hypot(locate(event).x - from.x, locate(event).y - from.y) >= MIN_DRAG) shoot()
+  else if (Math.hypot(point.x - from.x, point.y - from.y) >= MIN_DRAG) shoot()
 }
 
-const arrows = { ArrowLeft: [-14, 0], ArrowRight: [14, 0], ArrowUp: [0, -14], ArrowDown: [0, 14] }
+// --- Clavier ----------------------------------------------------------------
+
+const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
 function onKey(event) {
   const step = arrows[event.key]
   if (!step) return
   event.preventDefault()
-  if (phase.value === 'result') nextShot()
-  if (phase.value === 'aim') moveAim(aim.x + step[0], aim.y + step[1])
+  if (phase.value === 'aim') moveAim(aim.x + step[0] * 14, aim.y + step[1] * 14)
+  if (phase.value === 'dive') {
+    const column = clamp(0, 2, (zone.value % 3) + step[0])
+    const row = clamp(0, 1, Math.floor(zone.value / 3) + step[1])
+    zone.value = row * 3 + column
+  }
 }
 
-// --- Tirer ---------------------------------------------------------------
+// --- Tirer et plonger ---------------------------------------------------------
 
 const drawNet = (impact, push) =>
   net.value?.setAttribute('d', netPath({ width: WIDTH, height: HEIGHT, step: 20, impact: { x: impact.x - GOAL.left, y: impact.y - GOAL.top }, push }))
 
 function shoot() {
-  phase.value = 'shot'
-  const from = { ...aim }
-  const result = play({ aim: from, level: level.value, wind: wind.value, last })
+  const result = myShot({ aim: { ...aim }, last })
   last = result.side
-  const { time, shot } = result
-  const pose = { ...result.keeper, rotation: limit(-75, 75, (result.keeper.x - KEEPER.x) * 0.5) }
+  animate({ ...result, from: { ...aim }, shots: mine })
+}
 
+function dive() {
+  const { shot, time, delay } = incoming.value
+  const { x, y } = dives[zone.value]
+  animate({ shot, time, delay, from: shot, keeper: { x, y }, outcome: defend(shot, { x, y }), shots: robot })
+}
+
+function animate({ shot, from, time, delay, keeper: to, outcome, shots }) {
+  phase.value = 'shot'
+  const pose = { x: to.x, y: to.y, rotation: clamp(-75, 75, (to.x - KEEPER.x) * 0.5) }
   if (reduced) {
     gsap.set(keeper.value, pose)
     gsap.set(ball.value, { ...shot, scale: 0.65 })
-    return finish(result.outcome)
+    return finish(outcome, shots)
   }
+  const run = robotTurn.value ? 0.35 : 0 // la course d'élan du robot
   ctx.add(() => {
-    gsap.to(keeper.value, { ...pose, delay: level.value.delay, duration: time - level.value.delay, ease: 'power1.out' })
-    // Le ballon part droit, puis la déviation et le vent courbent sa course
+    if (run) gsap.to(kicker.value, { x: 275, y: 325, duration: run, ease: 'power2.in' })
+    gsap.to(keeper.value, { ...pose, delay: run + delay, duration: time - delay, ease: 'power1.out' })
+    // Le ballon part droit, puis la déviation courbe sa course
     const flight = { t: 0 }
     gsap.to(flight, {
       t: 1,
+      delay: run,
       duration: time,
       ease: 'none',
       onUpdate() {
@@ -137,7 +167,10 @@ function shoot() {
           rotation: 540 * t,
         })
       },
-      onComplete: () => land(result.outcome, shot),
+      onComplete() {
+        land(outcome, shot)
+        finish(outcome, shots)
+      },
     })
   })
 }
@@ -155,80 +188,95 @@ function land(outcome, shot) {
       gsap.to(ball.value, { x: shot.x + (shot.x < 300 ? -50 : 50), y: 330, scale: 0.9, duration: 0.7, ease: 'bounce.out' })
     }
   })
-  finish(outcome)
 }
 
-async function finish(outcome) {
+async function finish(outcome, shots) {
   shots.value.push(outcome)
-  const left = SHOTS - shots.value.length
-  const over = won.value || goals.value + left < GOALS
-  phase.value = over ? 'end' : 'result'
+  lastOutcome.value = outcome
+  phase.value = ended.value ? 'end' : 'result'
 
-  if (won.value) {
-    cleared.value = Math.max(cleared.value, index.value + 1)
-    message.value = level.value.id === 'difficile' ? 'Niveau réussi ! Le terminal caché s’ouvre…' : `Niveau réussi ! Bonus débloqué : ${level.value.reward}.`
-    if (level.value.id === 'difficile') opening = setTimeout(() => (panel.value = 'terminal'), 2200)
-  } else if (over) message.value = `Série perdue : il fallait ${GOALS} buts.`
-  else message.value = `Encore ${GOALS - goals.value} but${GOALS - goals.value > 1 ? 's' : ''} en ${left} tir${left > 1 ? 's' : ''}.`
+  const score = `${goalsOf(mine.value)} à ${goalsOf(robot.value)}`
+  const level = mine.value.length === robot.value.length && goalsOf(mine.value) === goalsOf(robot.value)
+  if (ended.value) message.value = ended.value === 'win' ? `Vous gagnez la séance, ${score} !` : `Le robot gagne la séance, ${score}.`
+  else if (level && mine.value.length >= SHOTS) message.value = `${score} : mort subite. Le premier qui prend l'avantage gagne.`
+  else message.value = `Score : ${score}.`
 
   await nextTick()
-  if (!shout.value) return // fenêtre fermée pendant le tir
-  if (!reduced) ctx.add(() => gsap.fromTo(shout.value, { scale: 0.3, rotation: -8 }, { scale: 1, rotation: -3, duration: 0.6, ease: 'back.out(2.2)' }))
-  if (won.value && level.value.id !== 'difficile') setTimeout(() => reward.value?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }), 1100)
+  if (shout.value && !reduced) ctx.add(() => gsap.fromTo(shout.value, { scale: 0.3, rotation: -8 }, { scale: 1, rotation: -3, duration: 0.6, ease: 'back.out(2.2)' }))
 }
 
-// --- Enchaîner -----------------------------------------------------------
+// --- Enchaîner ------------------------------------------------------------------
 
-function nextShot() {
-  gsap.killTweensOf([ball.value, keeper.value])
+function place() {
+  gsap.killTweensOf([ball.value, keeper.value, kicker.value])
   gsap.set(ball.value, { ...SPOT, scale: 1, rotation: 0, autoAlpha: 1 })
   gsap.set(keeper.value, { ...KEEPER, rotation: 0 })
+  gsap.set(kicker.value, { x: 215, y: 325 })
   drawNet(KEEPER, 0)
-  const { wind: max } = level.value
-  wind.value = max ? Math.round(gsap.utils.random(25, max)) * gsap.utils.random([-1, 1]) : 0
+}
+
+function myTurn() {
+  incoming.value = null
   Object.assign(aim, START)
-  message.value = shots.value.length ? '' : level.value.hint
+  message.value = mine.value.length ? 'À vous de tirer.' : 'Vous commencez. Visez loin du gardien, et changez de côté : il retient votre dernier tir.'
   phase.value = 'aim'
 }
 
-function start(i = index.value) {
-  clearTimeout(opening)
-  index.value = i
-  shots.value = []
+function robotPlays() {
+  incoming.value = robotShot()
+  zone.value = 4
+  const look = { '-1': 'à gauche', 0: 'au centre', 1: 'à droite' }[incoming.value.look]
+  message.value = `Le robot regarde ${look}. Où plongez-vous ?${robot.value.length ? '' : ' Attention, il bluffe parfois.'}`
+  phase.value = 'dive'
+}
+
+function start() {
+  mine.value = []
+  robot.value = []
   last = null
-  nextShot()
+  place()
+  myTurn()
 }
 
 function press() {
   if (phase.value === 'aim') shoot()
-  else if (phase.value === 'result') nextShot()
+  else if (phase.value === 'dive') dive()
   else if (phase.value === 'end') start()
+  else if (phase.value === 'result') {
+    place()
+    if (incoming.value) myTurn()
+    else robotPlays()
+  }
 }
 
 onMounted(() => {
   ctx = gsap.context(() => {})
   start()
 })
-onBeforeUnmount(() => {
-  clearTimeout(opening)
-  ctx.revert()
-})
+onBeforeUnmount(() => ctx.revert())
 </script>
 
 <template>
   <ModalPanel title="Séance de penaltys" @close="panel = null">
-    <ul class="mb-4 grid grid-cols-3 gap-2" aria-label="Niveaux">
-      <li v-for="(item, i) in levels" :key="item.id">
-        <button type="button" class="size-full rounded-[1.4rem] px-2 py-2.5 transition-colors" :class="i === index ? 'bg-chalk text-pitch' : i <= cleared ? 'bg-leaf hover:bg-seam' : 'cursor-not-allowed bg-leaf/40 text-mist'" :disabled="i > cleared || phase === 'shot'" :aria-pressed="i === index" @click="start(i)">
-          <span class="block font-bold">{{ item.name }}</span>
-          <span class="block text-xs leading-snug sm:text-sm">{{ i < cleared ? 'Réussi' : i > cleared ? 'À débloquer' : 'À jouer' }}<span class="hidden sm:inline"> : {{ item.reward.toLowerCase() }}</span></span>
-        </button>
-      </li>
-    </ul>
+    <!-- Le tableau des tirs -->
+    <table class="mb-4 w-full rounded-[1.4rem] bg-leaf">
+      <caption class="sr-only">Tableau des tirs</caption>
+      <tbody>
+        <tr v-for="{ name, shots } in board" :key="name">
+          <th scope="row" class="w-20 py-2 pl-5 text-left font-bold">{{ name }}</th>
+          <td class="py-2">
+            <ul class="flex flex-wrap gap-1.5">
+              <li v-for="n in columns" :key="n"><ShotMark :outcome="shots[n - 1]" /></li>
+            </ul>
+          </td>
+          <td class="w-14 pr-5 text-right font-mono text-2xl font-bold">{{ goalsOf(shots) }}</td>
+        </tr>
+      </tbody>
+    </table>
 
     <!-- role="application" : les flèches du clavier visent, même avec un lecteur d'écran -->
-    <div role="application" aria-label="Terrain. Flèches pour viser, Entrée pour tirer." @keydown="onKey">
-      <svg ref="field" viewBox="0 0 600 400" class="w-full touch-none rounded-[1.6rem] bg-turf select-none" :class="phase === 'aim' || phase === 'result' ? 'cursor-crosshair' : 'cursor-default'" fill="none" stroke-linecap="round" aria-hidden="true" @pointerdown="onDown" @pointermove="onMove" @pointerup="onUp" @pointercancel="drag = null">
+    <div role="application" aria-label="Terrain. Flèches pour viser ou plonger, Entrée pour valider." @keydown="onKey">
+      <svg ref="field" viewBox="0 0 600 400" class="w-full touch-none rounded-[1.6rem] bg-turf select-none" :class="{ 'cursor-crosshair': phase === 'aim', 'cursor-pointer': phase === 'dive' }" fill="none" stroke-linecap="round" aria-hidden="true" @pointerdown="onDown" @pointermove="onMove" @pointerup="onUp" @pointercancel="drag = null">
         <path :d="`M0 ${GOAL.bottom}H600V400H0Z`" class="fill-leaf" />
         <path :d="`M0 ${GOAL.bottom}H600`" class="stroke-chalk/35" stroke-width="2" />
         <ellipse :cx="SPOT.x" :cy="SPOT.y + 17" rx="9" ry="3" class="fill-chalk/60" />
@@ -236,25 +284,44 @@ onBeforeUnmount(() => {
         <g clip-path="url(#penalty-frame)"><path ref="net" :transform="`translate(${GOAL.left} ${GOAL.top})`" class="stroke-chalk/25" /></g>
         <path :d="FRAME" class="stroke-chalk" stroke-width="8" />
 
-        <g ref="keeper">
-          <path d="M-10 24-15 60M10 24 15 60" class="stroke-pitch" stroke-width="13" />
-          <path d="M-17-16-37-50M17-16 37-50" class="stroke-run" stroke-width="12" />
-          <rect x="-22" y="-26" width="44" height="56" rx="17" class="fill-run" />
-          <circle cx="-38" cy="-54" r="9" class="fill-chalk" /><circle cx="38" cy="-54" r="9" class="fill-chalk" />
-          <circle cy="-43" r="15" fill="#e6b58d" />
-          <path d="M-15-45a15 15 0 0 1 30 0q-15-7-30 0Z" fill="#4b2e1f" />
+        <!-- Où plonger -->
+        <g v-if="phase === 'dive'">
+          <circle v-for="({ x, y }, i) in dives" :key="i" :cx="x" :cy="y" :r="i === zone ? 34 : 26" :class="i === zone ? 'fill-pass/35 stroke-pass' : 'stroke-chalk/60'" stroke-width="3" :stroke-dasharray="i === zone ? null : '4 9'" />
         </g>
 
-        <!-- Le vent : sa flèche a la longueur exacte de la déviation -->
-        <g v-if="wind" class="stroke-chalk" stroke-width="4" stroke-linejoin="round">
-          <text x="30" y="286" class="fill-chalk text-[15px] font-semibold" stroke="none">Vent</text>
-          <path :d="`M${wind > 0 ? 30 : 30 - wind} 306h${wind}m${wind > 0 ? -9 : 9}-8 ${wind > 0 ? 9 : -9} 8 ${wind > 0 ? -9 : 9} 8`" />
+        <!-- Dans les buts : le robot, ou vous en vert -->
+        <g ref="keeper">
+          <path d="M-10 24-15 60M10 24 15 60" class="stroke-pitch" stroke-width="13" />
+          <path d="M-17-16-37-50M17-16 37-50" :class="robotTurn ? 'stroke-pass' : 'stroke-mist'" stroke-width="12" />
+          <rect x="-22" y="-26" width="44" height="56" rx="17" :class="robotTurn ? 'fill-pass' : 'fill-mist'" />
+          <circle cx="-38" cy="-54" r="9" class="fill-chalk" /><circle cx="38" cy="-54" r="9" class="fill-chalk" />
+          <template v-if="robotTurn">
+            <circle cy="-43" r="15" fill="#e6b58d" />
+            <path d="M-15-45a15 15 0 0 1 30 0q-15-7-30 0Z" fill="#4b2e1f" />
+          </template>
+          <template v-else>
+            <path d="M0-58V-68" class="stroke-mist" stroke-width="3" /><circle cy="-70" r="4" class="fill-run" />
+            <rect x="-17" y="-59" width="34" height="30" rx="11" class="fill-chalk" />
+            <rect x="-12" y="-51" width="24" height="12" rx="6" class="fill-pitch" />
+            <circle cx="-5" cy="-45" r="2.500" class="fill-run" /><circle cx="5" cy="-45" r="2.500" class="fill-run" />
+          </template>
         </g>
 
         <!-- La visée : plus la flèche est longue, plus le tir est fort -->
         <g v-if="phase === 'aim'" :class="power > 70 ? 'stroke-run' : 'stroke-pass'">
           <path :d="`M${SPOT.x} ${SPOT.y}L${aim.x} ${aim.y}`" :stroke-width="4 + power / 14" stroke-opacity="0.85" />
           <path :transform="`translate(${aim.x} ${aim.y}) rotate(${(Math.atan2(aim.y - SPOT.y, aim.x - SPOT.x) * 180) / Math.PI})`" d="M-20-15 4 0-20 15" stroke-width="7" stroke-linejoin="round" />
+        </g>
+
+        <!-- Le robot qui tire : ses yeux montrent où il regarde -->
+        <g v-show="robotTurn" ref="kicker">
+          <path d="M-9 24-12 54M9 24 12 54" class="stroke-pitch" stroke-width="12" />
+          <path d="M-17-8-30 14M17-8 30 14" class="stroke-mist" stroke-width="10" />
+          <rect x="-21" y="-20" width="42" height="50" rx="16" class="fill-mist" />
+          <path d="M0-60V-70" class="stroke-mist" stroke-width="3" /><circle cy="-72" r="4.500" class="fill-run" />
+          <rect x="-24" y="-61" width="48" height="39" rx="15" class="fill-chalk" />
+          <rect x="-18" y="-52" width="36" height="20" rx="10" class="fill-pitch" />
+          <g :transform="`translate(${(incoming?.look ?? 0) * 8} 0)`"><circle cx="-5" cy="-42" r="4" class="fill-run" /><circle cx="5" cy="-42" r="4" class="fill-run" /></g>
         </g>
 
         <g ref="ball">
@@ -264,45 +331,26 @@ onBeforeUnmount(() => {
         </g>
 
         <g v-if="phase === 'result' || phase === 'end'" transform="translate(300 170)">
-          <text ref="shout" text-anchor="middle" class="shout stroke-pitch" :class="shots.at(-1) === 'goal' ? 'fill-pass' : 'fill-run'">{{ shouts[shots.at(-1)] }}</text>
+          <text ref="shout" text-anchor="middle" class="shout stroke-pitch" :class="(lastOutcome === 'goal') !== robotTurn ? 'fill-pass' : 'fill-run'">{{ shouts[lastOutcome] }}</text>
         </g>
       </svg>
 
-      <div class="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 px-2 text-sm">
-        <div class="flex items-center gap-2">
-          <span v-for="n in SHOTS" :key="n" class="size-4 rounded-full border-2" :class="{ goal: 'border-pass bg-pass', undefined: 'border-mist/50' }[shots[n - 1]] ?? 'border-run/70 bg-run/25'" aria-hidden="true" />
-          <span class="ml-1 font-semibold">{{ goals }} but{{ goals > 1 ? 's' : '' }} sur {{ GOALS }}</span>
-        </div>
-        <span class="flex items-center gap-2 text-mist" aria-hidden="true">Puissance
-          <span class="h-2.5 w-28 overflow-hidden rounded-full bg-seam"><span class="block h-full rounded-full" :class="power > 70 ? 'bg-run' : 'bg-pass'" :style="{ width: `${power}%` }" /></span>
-        </span>
+      <div class="mt-3 flex h-5 items-center justify-center gap-2 text-sm text-mist" :class="phase !== 'aim' && 'invisible'" aria-hidden="true">
+        Puissance
+        <span class="h-2.5 w-36 overflow-hidden rounded-full bg-seam"><span class="block h-full rounded-full" :class="power > 70 ? 'bg-run' : 'bg-pass'" :style="{ width: `${power}%` }" /></span>
       </div>
 
-      <p class="mt-3 min-h-12 text-center leading-snug font-semibold" role="status">
-        <span v-if="phase === 'result' || phase === 'end'" class="sr-only">{{ shouts[shots.at(-1)] }}</span>
-        {{ message }}<span class="sr-only">{{ phase === 'aim' && windText ? ` ${windText}.` : '' }}</span>
+      <p class="mt-2 min-h-12 text-center leading-snug font-semibold" role="status">
+        <span v-if="phase === 'result' || phase === 'end'" class="sr-only">{{ shouts[lastOutcome] }}</span>
+        {{ message.replace(/ (?=[?!:])/g, '\u00a0') }}
       </p>
-      <p class="sr-only" aria-live="polite">{{ phase === 'aim' ? aimText : '' }}</p>
+      <p class="sr-only" aria-live="polite">{{ spoken }}</p>
 
       <div class="mt-1 flex justify-center">
         <button type="button" autofocus class="btn btn-solid min-w-60 justify-center" :class="phase === 'shot' && 'opacity-60'" @click="press" @keydown.enter="$event.repeat && $event.preventDefault()">{{ action }}</button>
       </div>
     </div>
-    <p class="mt-3 text-center text-sm text-mist">Glissez vers le but puis relâchez. Au clavier : les flèches pour viser, Entrée pour tirer.</p>
-
-    <section v-if="rewarded" ref="reward" class="mt-5 rounded-[1.6rem] bg-leaf p-5" :aria-label="`Bonus : ${level.reward}`">
-      <h3 class="text-lg font-bold">Bonus : {{ level.reward }}</h3>
-      <ul v-if="level.id === 'amateur'" class="mt-3 space-y-3">
-        <li v-for="text in anecdotes" :key="text" class="flex gap-3 leading-relaxed"><Icon name="ball" class="mt-1 size-5 text-pass" />{{ text }}</li>
-      </ul>
-      <template v-else-if="level.id === 'moyen'">
-        <p class="mt-1 mb-4 leading-relaxed text-mist">Mes technos, alignées comme une équipe. Touchez un joueur pour savoir où je l'ai fait jouer.</p>
-        <FormationBoard compact />
-        <button type="button" class="btn btn-line mt-4 mr-3" @click="goTo('stack')">Voir la section Compétences</button>
-      </template>
-      <button v-else type="button" class="btn btn-line mt-4" @click="panel = 'terminal'"><Icon name="terminal" class="size-5" />Ouvrir le terminal caché</button>
-      <button v-if="index < levels.length - 1 && phase === 'end'" type="button" class="btn btn-solid mt-4" @click="start(index + 1)">Niveau {{ levels[index + 1].name }}</button>
-    </section>
+    <p class="mt-3 text-center text-sm text-mist">Pour tirer, glissez vers le but puis relâchez. Pour plonger, touchez un cercle. Au clavier : les flèches, puis Entrée.</p>
   </ModalPanel>
 </template>
 

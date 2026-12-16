@@ -663,9 +663,9 @@ const intents = [
       es: ['penalti', 'penaltis', 'minijuego'],
     },
     answers: {
-      fr: ['Le bouton « Tirer un penalty » vous attend tout en haut du site. Trois niveaux, un bonus à chaque fois. Visez près des poteaux !'],
-      en: ['The "Tirer un penalty" button is waiting at the very top of the site. Three levels, each with a bonus. Aim near the posts!'],
-      es: ['El botón «Tirer un penalty» le espera arriba del todo en el sitio. Tres niveles, cada uno con un premio. ¡Apunte cerca de los postes!'],
+      fr: ['Le bouton « Tirer un penalty » vous attend tout en haut du site. Cinq tirs chacun contre un robot, puis mort subite. Visez près des poteaux, et méfiez-vous : il bluffe !'],
+      en: ['The "Tirer un penalty" button is waiting at the very top of the site. Five shots each against a robot, then sudden death. Aim near the posts, and beware: it bluffs!'],
+      es: ['El botón «Tirer un penalty» le espera arriba del todo en el sitio. Cinco tiros cada uno contra un robot y después muerte súbita. Apunte cerca de los postes y cuidado: ¡el robot engaña!'],
     },
   },
   {

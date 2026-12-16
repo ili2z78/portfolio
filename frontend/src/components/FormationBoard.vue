@@ -5,9 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { bench, lines, players, warmingUp } from '../data/skills'
 import { prefersReducedMotion } from '../composables/usePipeline'
 
-// compact : la version bonus des penaltys, dans une fenêtre étroite
-const props = defineProps({ compact: Boolean })
-
 gsap.registerPlugin(ScrollTrigger)
 
 const root = ref(null)
@@ -25,7 +22,7 @@ onMounted(() => {
       duration: 0.7,
       ease: 'back.out(1.6)',
       stagger: 0.08,
-      scrollTrigger: props.compact ? null : { trigger: root.value, start: 'top 70%', once: true },
+      scrollTrigger: { trigger: root.value, start: 'top 70%', once: true },
     })
   }, root.value)
 })
@@ -33,7 +30,7 @@ onBeforeUnmount(() => ctx?.revert())
 </script>
 
 <template>
-  <div ref="root" :class="{ compact }">
+  <div ref="root">
     <!-- Grand écran : on attaque vers la droite. Mobile : vers le haut -->
     <div class="field relative aspect-[10/15] overflow-hidden rounded-[2.5rem] md:aspect-[16/10]">
       <svg viewBox="0 0 160 100" preserveAspectRatio="none" class="absolute inset-0 hidden size-full stroke-chalk/30 md:block" fill="none" aria-hidden="true">
@@ -78,7 +75,7 @@ onBeforeUnmount(() => ctx?.revert())
       <p class="mt-1 text-lg leading-relaxed"><strong class="font-bold">{{ selected.name }}.</strong> {{ selected.detail }}</p>
     </div>
 
-    <dl v-if="!compact" class="mt-8 grid gap-6 md:grid-cols-[2fr_1fr]">
+    <dl class="mt-8 grid gap-6 md:grid-cols-[2fr_1fr]">
       <div>
         <dt class="text-mist">Sur le banc, prêts à entrer</dt>
         <dd class="mt-3"><ul class="flex flex-wrap gap-2"><li v-for="item in bench" :key="item" class="rounded-full bg-seam px-4 py-2 font-semibold">{{ item }}</li></ul></dd>
@@ -150,13 +147,6 @@ onBeforeUnmount(() => ctx?.revert())
 .active .name {
   background: var(--color-chalk);
   color: var(--color-pitch);
-}
-
-.compact .shirt {
-  width: clamp(2.4rem, 5.2vw, 3.2rem);
-}
-.compact .name {
-  font-size: 0.75rem;
 }
 
 .ball {
