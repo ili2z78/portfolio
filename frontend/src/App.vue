@@ -10,6 +10,7 @@ import FormationBoard from './components/FormationBoard.vue'
 import GoalNet from './components/GoalNet.vue'
 import HeroSection from './components/HeroSection.vue'
 import Icon from './components/Icon.vue'
+import MatchGame from './components/MatchGame.vue'
 import PenaltyGame from './components/PenaltyGame.vue'
 import PipelineGame from './components/PipelineGame.vue'
 import PipelineLine from './components/PipelineLine.vue'
@@ -73,6 +74,7 @@ const surprise = ref(false) // le code est bon
   <TheFooter @unlock="surprise = true" />
   <ChatWidget />
   <PenaltyGame v-if="panel === 'penaltys'" />
+  <MatchGame v-if="panel === 'match'" />
   <PipelineGame v-if="panel === 'pipeline'" />
   <RiddlePanel v-if="riddle" :riddle="riddle" @close="riddle = null" />
   <SecretReveal v-if="surprise" @open="panel = 'terminal'" @done="surprise = false" />
