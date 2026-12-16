@@ -1,5 +1,7 @@
 # Portfolio d'Ilian Arichi
 
+[![CI](https://github.com/ili2z78/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ili2z78/portfolio/actions/workflows/ci.yml)
+
 Portfolio d'un alternant DevOps : un pipeline CI/CD dessiné comme un terrain de foot de nuit. Un ballon suit la ligne au fil de la page, chaque section est un job, et il finit au but.
 
 **Voir le site : https://portfolio-ilian-jp46.onrender.com**
@@ -14,6 +16,7 @@ L'API est sur une offre gratuite qui s'endort après 15 minutes sans visite : la
 | Back | Node.js, Express |
 | Conteneurs | Docker, Docker Compose, Caddy |
 | Hébergement | Render (site statique et API en conteneur) |
+| CI | GitHub Actions : lint, tests, build du front et des images Docker |
 
 ## Architecture
 
@@ -57,7 +60,7 @@ npm ci --prefix backend && npm run dev --prefix backend     # API sur le port 30
 npm ci --prefix frontend && npm run dev --prefix frontend   # site sur le port 5173
 ```
 
-Tests du back : `npm test --prefix backend`.
+Vérifications : `npm test --prefix backend`, et `npm run lint` avec `--prefix backend` ou `--prefix frontend`.
 
 ## Fonctionnalités
 

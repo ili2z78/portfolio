@@ -4,3 +4,4 @@ node_modules
 dist
 Dockerfile
 .dockerignore
+eslint.config.js

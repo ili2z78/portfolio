@@ -6,3 +6,4 @@ logs
 test
 Dockerfile
 .dockerignore
+eslint.config.js
