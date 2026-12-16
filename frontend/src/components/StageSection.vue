@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { prefersReducedMotion, usePipeline } from '../composables/usePipeline'
+import RiddleMark from './RiddleMark.vue'
 import StatusIcon from './StatusIcon.vue'
 
 const props = defineProps({
@@ -11,6 +12,8 @@ const props = defineProps({
   right: Boolean, // la ligne passe à droite du contenu (grand écran)
   reveal: { type: String, default: 'rise' }, // rise | slide | pop : arrivée des [data-item]
 })
+
+defineEmits(['riddle'])
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -70,6 +73,7 @@ onBeforeUnmount(() => ctx?.revert())
       <div class="relative" :class="right && 'md:order-2'">
         <StatusIcon :status="statuses[id]" class="absolute top-1 left-1/2 z-10 size-8 -translate-x-1/2 md:size-11" />
         <span :data-anchor="`${id}:top`" class="absolute top-5 left-1/2 md:top-6" />
+        <RiddleMark :id="id" @open="$emit('riddle', $event)" />
         <span :data-anchor="`${id}:bottom`" class="absolute bottom-0 left-1/2" />
       </div>
       <div class="relative z-10 min-w-0">

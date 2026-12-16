@@ -66,7 +66,6 @@ Vérifications : `npm test --prefix backend`, et `npm run lint` avec `--prefix b
 ## Fonctionnalités
 
 - **Agent de discussion** : répond aux questions sur mon parcours en français, en anglais et en espagnol. Il n'utilise aucune IA externe : les sujets et les réponses sont écrits à la main, et la recherche tolère les fautes de frappe (distance de Levenshtein).
-- **Terminal caché** : une dizaine de commandes, avec historique et complétion. Les indices sont sur le site.
 - **Penaltys** : on vise en glissant, à la souris, au doigt ou au clavier. Trois niveaux, un bonus à chaque niveau.
 - **Répare le pipeline** : remettre les étapes d'une CI dans l'ordre, contre la montre.
 - **Accessibilité** : les jeux se jouent au clavier et les animations s'effacent avec `prefers-reduced-motion`.

@@ -79,11 +79,15 @@ test('tutoie seulement un visiteur qui tutoie', () => {
   assert.match(respond('tu connais son age').reply, /Essaie |Tu voulais/)
 })
 
-test('donne un indice pour le terminal caché', () => {
+test("ne sait rien d'un terminal et n'en parle jamais ailleurs", () => {
   for (const text of ['y a des secrets ?', 'easter egg', 'terminal', 'are there any secrets?', 'hay secretos?']) {
-    const { intent, reply } = respond(text)
+    const { intent, reply, suggestions } = respond(text)
     assert.equal(intent, 'secret', text)
-    assert.match(reply, /\bT\b/)
+    assert.match(reply, /n'en sais rien|know nothing|No sé nada/)
+    assert.doesNotMatch(suggestions.join(), /secret/i)
+  }
+  for (const { id, answers } of intents) {
+    if (id !== 'secret') assert.doesNotMatch(JSON.stringify(answers), /terminal|hidden|escondid/i, id)
   }
 })
 

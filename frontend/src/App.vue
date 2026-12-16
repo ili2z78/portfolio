@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import { useGames } from './composables/useGames'
 import { about, profile } from './data/profile'
 import CertificationCard from './components/CertificationCard.vue'
@@ -14,7 +14,9 @@ import PenaltyGame from './components/PenaltyGame.vue'
 import PipelineGame from './components/PipelineGame.vue'
 import PipelineLine from './components/PipelineLine.vue'
 import ProjectCards from './components/ProjectCards.vue'
+import RiddlePanel from './components/RiddlePanel.vue'
 import RoadmapBoard from './components/RoadmapBoard.vue'
+import SecretReveal from './components/SecretReveal.vue'
 import StageSection from './components/StageSection.vue'
 import TerminalWindow from './components/TerminalWindow.vue'
 import TheFooter from './components/TheFooter.vue'
@@ -22,22 +24,8 @@ import TheHeader from './components/TheHeader.vue'
 
 const goal = ref(null)
 const { panel } = useGames()
-
-// Deux touches pour le terminal :
-//   ² (sous Échap) l'ouvre et le ferme
-//   T l'ouvre seulement : dans le terminal, c'est une lettre comme une autre
-function onKey(event) {
-  if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
-  const square = event.key === '²' || event.code === 'Backquote'
-  const letter = event.key.toLowerCase() === 't' && !panel.value
-  if (!square && !letter) return
-  const typing = event.target.closest?.('input, textarea, select, [contenteditable]') && panel.value !== 'terminal'
-  if (typing) return
-  event.preventDefault()
-  panel.value = panel.value === 'terminal' ? null : 'terminal'
-}
-onMounted(() => window.addEventListener('keydown', onKey))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+const riddle = ref(null) // l'énigme ouverte
+const surprise = ref(false) // le code est bon
 </script>
 
 <template>
@@ -45,7 +33,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   <main class="relative isolate flow-root overflow-x-clip">
     <HeroSection />
 
-    <StageSection id="profil" title="Du code à la livraison">
+    <StageSection id="profil" title="Du code à la livraison" @riddle="riddle = $event">
       <div class="max-w-2xl space-y-5 text-xl leading-relaxed md:text-2xl md:leading-relaxed">
         <p v-for="text in about" :key="text">
           <template v-for="(word, i) in text.split(' ')" :key="i"><span data-word>{{ word }}</span>{{ ' ' }}</template>
@@ -53,24 +41,24 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       </div>
     </StageSection>
 
-    <StageSection id="parcours" title="Parcours" right reveal="slide">
+    <StageSection id="parcours" title="Parcours" right reveal="slide" @riddle="riddle = $event">
       <ExperienceList />
     </StageSection>
 
-    <StageSection id="stack" title="Mes compétences en 4-3-3">
+    <StageSection id="stack" title="Mes compétences en 4-3-3" @riddle="riddle = $event">
       <FormationBoard />
       <CertificationCard />
     </StageSection>
 
-    <StageSection id="projets" title="Projets" right>
+    <StageSection id="projets" title="Projets" right @riddle="riddle = $event">
       <ProjectCards />
     </StageSection>
 
-    <StageSection id="site" title="Ce site est aussi un projet DevOps" reveal="pop">
+    <StageSection id="site" title="Ce site est aussi un projet DevOps" reveal="pop" @riddle="riddle = $event">
       <RoadmapBoard />
     </StageSection>
 
-    <StageSection id="contact" title="On en parle ?" right class="!mb-16">
+    <StageSection id="contact" title="On en parle ?" right class="!mb-16" @riddle="riddle = $event">
       <p class="max-w-xl text-xl leading-relaxed text-mist">Une question, une idée, un projet&nbsp;? Écrivez-moi ici.</p>
       <ContactForm class="mt-8" />
       <div class="mt-8 flex flex-wrap gap-3">
@@ -82,9 +70,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
     <PipelineLine @goal="goal.score()" />
   </main>
-  <TheFooter />
+  <TheFooter @unlock="surprise = true" />
   <ChatWidget />
   <PenaltyGame v-if="panel === 'penaltys'" />
   <PipelineGame v-if="panel === 'pipeline'" />
+  <RiddlePanel v-if="riddle" :riddle="riddle" @close="riddle = null" />
+  <SecretReveal v-if="surprise" @open="panel = 'terminal'" @done="surprise = false" />
   <TerminalWindow v-if="panel === 'terminal'" />
 </template>

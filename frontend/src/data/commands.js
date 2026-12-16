@@ -1,4 +1,4 @@
-// Les commandes du terminal caché. Chacune renvoie des lignes : { text, tone, href }
+// Les commandes du terminal. Chacune renvoie des lignes : { text, tone, href }
 //   tone : 'run' (orange), 'pass' (vert) ou 'mist' (gris)
 // Le contenu vient de profile.js, projects.js et skills.js : rien n'est écrit deux fois.
 import { apiUrl } from '../api'
@@ -55,13 +55,6 @@ export const commands = {
       } catch {
         return [line("L'API ne répond pas.", 'run')]
       }
-    },
-  },
-  penaltys: {
-    about: 'lance la séance de tirs au but',
-    run({ open }) {
-      open('penaltys')
-      return []
     },
   },
   'pipeline-game': {

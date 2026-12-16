@@ -98,7 +98,7 @@ export const roadmap = [
   { name: 'Squelette', detail: 'Vue, Vite, Express', icon: 'layers', status: 'passed' },
   { name: 'Site animé', detail: 'Tailwind, GSAP', icon: 'spark', status: 'passed' },
   { name: 'Agent chatbot', detail: 'Fait maison, sans IA', icon: 'chat', status: 'passed' },
-  { name: 'Terminal et jeux', detail: 'Mini-jeux', icon: 'gamepad', status: 'passed' },
+  { name: 'Mini-jeux', detail: 'Mini-jeux', icon: 'gamepad', status: 'passed' },
   { name: 'Conteneurs', detail: 'Docker, Compose', icon: 'box', status: 'passed' },
   { name: 'Mise en ligne', detail: 'Render, HTTPS', icon: 'globe', status: 'passed' },
   { name: 'CI/CD', detail: 'GitHub Actions', icon: 'loop', status: 'passed' },

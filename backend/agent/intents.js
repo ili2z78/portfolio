@@ -46,7 +46,7 @@ const intents = [
   },
   {
     id: 'aurevoir',
-    next: ['contact', 'cv', 'secret'],
+    next: ['contact', 'cv', 'projets'],
     phrases: {
       fr: ['au revoir', 'bonne journee', 'a bientot', 'a plus'],
       en: ['bye', 'goodbye', 'see you'],
@@ -61,7 +61,7 @@ const intents = [
   {
     id: 'assistant',
     label: { fr: 'Qui es-tu ?', en: 'Who are you?', es: '¿Quién eres?' },
-    next: ['site', 'ilian', 'secret', 'projets'],
+    next: ['site', 'ilian', 'projets', 'competences'],
     phrases: {
       fr: ['tu es qui', 'vous etes qui', 'tu es un robot', 'tu es une ia', 'comment tu fonctionnes', 'comment marche ce chatbot', 'tu es chatgpt', 'es tu ilian', 'tu peux faire quoi', 'a quoi tu sers'],
       en: ['who are you', 'are you a robot', 'are you an ai', 'are you ilian', 'how do you work', 'what can you do'],
@@ -512,7 +512,7 @@ const intents = [
   {
     id: 'site',
     label: { fr: 'Comment est fait ce site ?', en: 'How was this site built?', es: '¿Cómo está hecho este sitio?' },
-    next: ['docker', 'assistant', 'secret', 'penaltys'],
+    next: ['docker', 'assistant', 'cicd', 'penaltys'],
     phrases: {
       fr: ['ce site', 'comment il a fait ce site', 'avec quoi est fait le site', 'ce portfolio', 'technos du site', 'code du site', 'pourquoi un terrain de foot sur le site', 'hebergement du site'],
       en: ['this site', 'how did he build this website', 'this portfolio', 'how is this site made'],
@@ -640,32 +640,32 @@ const intents = [
   // --- Clins d'œil et hors sujet ---
   {
     id: 'secret',
-    label: { fr: 'Un secret ?', en: 'Any secret?', es: '¿Algún secreto?' },
-    next: ['penaltys', 'site', 'assistant'],
+    // Sans label : ce sujet n'est jamais proposé en bouton
+    next: ['site', 'projets', 'penaltys'],
     phrases: {
       fr: ['secret', 'un secret', 'dis moi un secret', 'y a des secrets', 'il y a des secrets', 'quelque chose de cache', 'il y a un secret sur ce site', 'easter egg', 'terminal', 'terminal cache', 'comment ouvrir le terminal', 'la touche du terminal'],
       en: ['tell me a secret', 'are there any secrets', 'hidden terminal', 'how to open the terminal'],
       es: ['cuentame un secreto', 'hay secretos', 'terminal oculto', 'como abrir el terminal'],
     },
     answers: {
-      fr: ["Il paraît qu'un terminal se cache quelque part sur ce site… Un indice : fermez cette fenêtre et appuyez sur T. Sans clavier, cherchez l'icône à ne pas toucher, en haut de la page."],
-      en: ["Rumour has it a terminal is hiding somewhere on this site… One hint: close this window and press T. No keyboard? Look for the icon you should not touch, at the top of the page."],
-      es: ['Dicen que hay un terminal escondido en algún lugar de este sitio… Una pista: cierre esta ventana y pulse T. ¿Sin teclado? Busque el icono que no hay que tocar, arriba en la página.'],
+      fr: ["Un terminal, un secret ? Je n'en sais rien. Moi, je connais Ilian : son parcours, ses projets, le foot."],
+      en: ["A terminal, a secret? I know nothing about that. What I know is Ilian: his background, his projects, football."],
+      es: ['¿Un terminal, un secreto? No sé nada de eso. Yo conozco a Ilian: su trayectoria, sus proyectos, el fútbol.'],
     },
   },
   {
     id: 'penaltys',
     label: { fr: 'On tire des penaltys ?', en: 'Fancy some penalties?', es: '¿Tiramos unos penaltis?' },
-    next: ['foot', 'secret', 'labyrinthe'],
+    next: ['foot', 'labyrinthe', 'loisirs'],
     phrases: {
       fr: ['penalty', 'penaltys', 'tirer des penaltys', 'mini jeu', 'jouer aux penaltys', 'seance de tirs au but'],
       en: ['penalty shootout', 'mini game', 'penalties'],
       es: ['penalti', 'penaltis', 'minijuego'],
     },
     answers: {
-      fr: ['Le bouton « Tirer un penalty » vous attend tout en haut du site. Trois niveaux, un bonus à chaque fois, et le dernier ouvre quelque chose de caché. Visez près des poteaux !'],
-      en: ['The "Tirer un penalty" button is waiting at the very top of the site. Three levels, each with a bonus, and the last one opens something hidden. Aim near the posts!'],
-      es: ['El botón «Tirer un penalty» le espera arriba del todo en el sitio. Tres niveles, cada uno con un premio, y el último abre algo escondido. ¡Apunte cerca de los postes!'],
+      fr: ['Le bouton « Tirer un penalty » vous attend tout en haut du site. Trois niveaux, un bonus à chaque fois. Visez près des poteaux !'],
+      en: ['The "Tirer un penalty" button is waiting at the very top of the site. Three levels, each with a bonus. Aim near the posts!'],
+      es: ['El botón «Tirer un penalty» le espera arriba del todo en el sitio. Tres niveles, cada uno con un premio. ¡Apunte cerca de los postes!'],
     },
   },
   {

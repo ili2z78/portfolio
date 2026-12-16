@@ -33,7 +33,7 @@ const texts = {
 }
 
 // Expression de l'avatar, selon le sujet ou à défaut le type de réponse
-const moods = { horssujet: 'offside', secret: 'wink', foot: 'excited', penaltys: 'excited', salut: 'excited', contrat: 'unsure', autretechno: 'unsure' }
+const moods = { horssujet: 'offside', secret: 'unsure', foot: 'excited', penaltys: 'excited', salut: 'excited', contrat: 'unsure', autretechno: 'unsure' }
 
 const LANGUAGES = Object.keys(texts)
 const pick = (list) => list[Math.floor(Math.random() * list.length)]
