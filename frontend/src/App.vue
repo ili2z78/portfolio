@@ -11,6 +11,7 @@ import GoalNet from './components/GoalNet.vue'
 import HeroSection from './components/HeroSection.vue'
 import Icon from './components/Icon.vue'
 import PenaltyGame from './components/PenaltyGame.vue'
+import PipelineGame from './components/PipelineGame.vue'
 import PipelineLine from './components/PipelineLine.vue'
 import ProjectCards from './components/ProjectCards.vue'
 import RoadmapBoard from './components/RoadmapBoard.vue'
@@ -84,5 +85,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   <TheFooter />
   <ChatWidget />
   <PenaltyGame v-if="panel === 'penaltys'" />
+  <PipelineGame v-if="panel === 'pipeline'" />
   <TerminalWindow v-if="panel === 'terminal'" />
 </template>

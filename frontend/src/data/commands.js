@@ -64,6 +64,13 @@ export const commands = {
       return []
     },
   },
+  'pipeline-game': {
+    about: 'répare le pipeline, contre la montre',
+    run({ open }) {
+      open('pipeline')
+      return []
+    },
+  },
   cv: { about: 'ouvre le CV', run: () => [line('cv.pdf', 'pass', '/cv.pdf')] },
   clear: { about: "vide l'écran", run: () => null },
   exit: {

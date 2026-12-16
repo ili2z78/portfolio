@@ -2,9 +2,11 @@
 import { onMounted, ref } from 'vue'
 import { wakeUp } from '../api'
 import { roadmap } from '../data/profile'
+import { useGames } from '../composables/useGames'
 import Icon from './Icon.vue'
 import StatusIcon from './StatusIcon.vue'
 
+const { panel } = useGames()
 const labels = { passed: 'Terminé', running: 'En cours', pending: 'À venir' }
 const api = ref({ status: 'pending', text: "Connexion à l'API" })
 
@@ -38,6 +40,10 @@ onMounted(async () => {
     <StatusIcon :status="api.status" class="size-4" aria-hidden="true" />
     {{ api.text }}
   </p>
+  <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 rounded-[2rem] bg-leaf p-6 md:px-8">
+    <p class="min-w-60 flex-1 leading-relaxed"><strong class="text-lg">Répare le pipeline.</strong> Cinq étapes mélangées, un chrono. Saurez-vous les remettre dans l'ordre ?</p>
+    <button type="button" class="btn btn-solid" @click="panel = 'pipeline'"><Icon name="loop" class="size-5" />Jouer</button>
+  </div>
 </template>
 
 <style scoped>
