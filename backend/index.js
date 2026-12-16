@@ -9,11 +9,26 @@ const contactRouter = require('./routes/contact')
 const app = express()
 const PORT = process.env.PORT || 3000
 
-// Un seul proxy devant nous (Caddy) : req.ip donne la vraie IP du visiteur
-app.set('trust proxy', 1)
+// Nombre de proxys devant nous, pour que req.ip soit la vraie IP du visiteur.
+// En local : 1 (Caddy). En ligne : la valeur conseillée par le log ci-dessous.
+const TRUST_PROXY = Number(process.env.TRUST_PROXY) || 1
+app.set('trust proxy', TRUST_PROXY)
 
-// N'autorise que notre front à appeler l'API depuis un navigateur
-app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173' }))
+// Au premier appel passé par un proxy : combien d'adresses ? (leur nombre, jamais les IP)
+let counted = false
+app.use((req, res, next) => {
+  const chain = req.headers['x-forwarded-for']
+  if (chain && !counted) {
+    counted = true
+    console.log(`Proxys : ${chain.split(',').length} adresse(s) reçue(s), TRUST_PROXY vaut ${TRUST_PROXY}`)
+  }
+  next()
+})
+
+// N'autorise que notre front à appeler l'API depuis un navigateur.
+// FRONTEND_URL accepte plusieurs adresses, séparées par des virgules.
+const origins = (process.env.FRONTEND_URL || 'http://localhost:5173').split(',').map((url) => url.trim().replace(/\/+$/, ''))
+app.use(cors({ origin: origins, maxAge: 86400 }))
 // Lit le JSON envoyé dans le corps des requêtes
 app.use(express.json({ limit: '20kb' }))
 

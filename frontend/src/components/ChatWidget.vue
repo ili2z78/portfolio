@@ -1,15 +1,17 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue'
+import { apiUrl, wakeUp } from '../api'
 import { prefersReducedMotion } from '../composables/usePipeline'
 import Avatar from './Avatar.vue'
 import Icon from './Icon.vue'
 
 const MAX_LENGTH = 500
+const SLOW = 2500 // au-delà, on prévient que le back se réveille
 
 const ui = {
-  fr: { title: 'Une question sur Ilian ?', name: "L'assistant d'Ilian", idle: 'Répond à vos questions', typing: 'Écrit…', placeholder: 'Écrivez votre question', send: 'Envoyer', close: 'Fermer', note: 'Les questions sans réponse sont enregistrées, sans votre identité, pour améliorer l’assistant.', offline: 'L’assistant ne répond pas. Réessayez plus tard.' },
-  en: { title: 'A question about Ilian?', name: "Ilian's assistant", idle: 'Answers your questions', typing: 'Typing…', placeholder: 'Type your question', send: 'Send', close: 'Close', note: 'Unanswered questions are saved, without your identity, to improve the assistant.', offline: 'The assistant is not responding. Please try again later.' },
-  es: { title: '¿Una pregunta sobre Ilian?', name: 'El asistente de Ilian', idle: 'Responde a sus preguntas', typing: 'Escribiendo…', placeholder: 'Escriba su pregunta', send: 'Enviar', close: 'Cerrar', note: 'Las preguntas sin respuesta se guardan, sin su identidad, para mejorar el asistente.', offline: 'El asistente no responde. Inténtelo más tarde.' },
+  fr: { title: 'Une question sur Ilian ?', name: "L'assistant d'Ilian", idle: 'Répond à vos questions', typing: 'Écrit…', waking: 'L’agent se réveille…', placeholder: 'Écrivez votre question', send: 'Envoyer', close: 'Fermer', note: 'Les questions sans réponse sont enregistrées, sans votre identité, pour améliorer l’assistant.', offline: 'L’assistant ne répond pas. Réessayez plus tard.' },
+  en: { title: 'A question about Ilian?', name: "Ilian's assistant", idle: 'Answers your questions', typing: 'Typing…', waking: 'The agent is waking up…', placeholder: 'Type your question', send: 'Send', close: 'Close', note: 'Unanswered questions are saved, without your identity, to improve the assistant.', offline: 'The assistant is not responding. Please try again later.' },
+  es: { title: '¿Una pregunta sobre Ilian?', name: 'El asistente de Ilian', idle: 'Responde a sus preguntas', typing: 'Escribiendo…', waking: 'El agente se está despertando…', placeholder: 'Escriba su pregunta', send: 'Enviar', close: 'Cerrar', note: 'Las preguntas sin respuesta se guardan, sin su identidad, para mejorar el asistente.', offline: 'El asistente no responde. Inténtelo más tarde.' },
 }
 
 // Langue de départ : celle du navigateur, puis celle des messages du visiteur
@@ -18,6 +20,7 @@ const lang = ref(browser in ui ? browser : 'en')
 
 const open = ref(false)
 const busy = ref(false)
+const waking = ref(false)
 const draft = ref('')
 const messages = ref([]) // { from: 'visitor' | 'agent', text, mood, suggestions }
 const list = ref(null)
@@ -48,19 +51,26 @@ async function scrollDown() {
   list.value?.scrollTo({ top: list.value.scrollHeight, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
 }
 
-async function call(url, options) {
+async function call(path, options) {
   busy.value = true
+  const slow = setTimeout(() => {
+    waking.value = true
+    scrollDown()
+  }, SLOW)
   scrollDown()
   const start = performance.now()
   let answer
   try {
-    const res = await fetch(url, options)
+    await wakeUp()
+    const res = await fetch(apiUrl(path), options)
     const data = await res.json()
     if (res.ok) lang.value = data.lang
     answer = { text: data.reply ?? data.error, mood: res.ok ? data.mood : 'unsure', suggestions: freshQuestions(data.suggestions ?? []) }
   } catch {
     answer = { text: ui[lang.value].offline, mood: 'unsure', suggestions: [] }
   }
+  clearTimeout(slow)
+  waking.value = false
   await wait(Math.max(0, typingTime(answer.text) - (performance.now() - start)))
   busy.value = false
   messages.value.push({ from: 'agent', ...answer })
@@ -109,7 +119,7 @@ async function send(text) {
         <Avatar :mood="mood" class="size-16" />
         <div class="min-w-0 flex-1">
           <h2 class="truncate text-lg font-bold">{{ ui[lang].name }}</h2>
-          <p class="text-sm text-mist" role="status">{{ busy ? ui[lang].typing : ui[lang].idle }}</p>
+          <p class="text-sm text-mist" role="status">{{ waking ? ui[lang].waking : busy ? ui[lang].typing : ui[lang].idle }}</p>
         </div>
         <button type="button" class="grid size-11 place-items-center rounded-full text-mist transition-colors hover:bg-chalk/10 hover:text-chalk" :aria-label="ui[lang].close" @click="hide">
           <Icon name="close" class="size-5" />
@@ -135,7 +145,8 @@ async function send(text) {
 
         <div v-if="busy" class="bubble flex items-end gap-2" aria-hidden="true">
           <Avatar mood="thinking" class="size-8" />
-          <p class="flex gap-1.5 rounded-3xl rounded-bl-lg bg-seam/90 px-5 py-4">
+          <p class="flex items-center gap-1.5 rounded-3xl rounded-bl-lg bg-seam/90 px-5 py-4">
+            <span v-if="waking" class="mr-1.5 leading-none">{{ ui[lang].waking }}</span>
             <span v-for="n in 3" :key="n" class="dot size-2 rounded-full bg-chalk" :style="{ animationDelay: `${n * 0.16}s` }" />
           </p>
         </div>

@@ -1,6 +1,7 @@
 // Les commandes du terminal caché. Chacune renvoie des lignes : { text, tone, href }
 //   tone : 'run' (orange), 'pass' (vert) ou 'mist' (gris)
 // Le contenu vient de profile.js, projects.js et skills.js : rien n'est écrit deux fois.
+import { apiUrl } from '../api'
 import { statusLabels } from '../composables/usePipeline'
 import { experiences, profile, stages } from './profile'
 import { projects } from './projects'
@@ -47,7 +48,7 @@ export const commands = {
     async run() {
       const start = performance.now()
       try {
-        const res = await fetch('/api/health')
+        const res = await fetch(apiUrl('/api/health'))
         if (!res.ok) throw new Error()
         const { uptime } = await res.json()
         return [line(`pong en ${Math.round(performance.now() - start)} ms, API démarrée depuis ${uptime} s`, 'pass')]

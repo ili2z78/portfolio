@@ -6,12 +6,12 @@
 - GitHub : ili2z78
 
 ## Le projet
-Portfolio perso très moderne et animé, déployé sur un vrai serveur, pour montrer mes compétences DevOps.
+Portfolio perso très moderne et animé, déployé en ligne, pour montrer mes compétences DevOps.
 - Front : Vue 3 + Vite, Tailwind, GSAP
 - Back : Node/Express
 - Agent chatbot centré sur moi, fait maison et sans IA externe : intentions et réponses écrites à la main (FR/EN/ES), recherche tolérante aux fautes, limite de messages, log des questions sans réponse
 - Jeux : terminal caché (touche ²) + mini-jeu de penaltys qui débloque les sections
-- DevOps : Docker + docker-compose, VPS, Caddy (HTTPS), GitHub Actions (build → push → deploy), Uptime Kuma
+- DevOps : Docker + docker-compose, Caddy en local, Render gratuit en ligne, GitHub Actions, Uptime Kuma
 
 ## Étapes
 1. Squelette front + back : fait
@@ -19,7 +19,7 @@ Portfolio perso très moderne et animé, déployé sur un vrai serveur, pour mon
 3. Agent chatbot : fait
 4. Terminal + mini-jeu foot : fait
 5. Docker : fait
-6. VPS + domaine + HTTPS
+6. Mise en ligne gratuite (Render + ilian.is-a.dev) : en cours
 7. CI/CD
 8. Monitoring
 
@@ -66,6 +66,13 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - Questions sans réponse dans le volume `logs`
 - Si le build du front échoue avec « Cannot find native binding » : téléchargement raté gardé en cache, relancer avec `docker compose build --no-cache front`
 
+### En ligne (`render.yaml`)
+- 100 % gratuit, sans carte : front en site statique, back en Docker `plan: free`. docker-compose et Caddy servent seulement en local
+- `frontend/src/api.js` : adresse du back (`VITE_API_URL`, vide en local) et réveil du back à l'ouverture de la page. Le chat affiche « L'agent se réveille… » après 2,5 s
+- `FRONTEND_URL` : adresses autorisées par le CORS, séparées par des virgules
+- `TRUST_PROXY` : 1 par défaut. Au premier appel, le back écrit dans ses logs le nombre d'adresses reçues : c'est la valeur à mettre
+- Le back s'endort après 15 min : compteurs et disque repartent de zéro. Questions sans réponse : les lire dans les logs Render
+
 ### Choix pris
 - L'agent parle de moi à la 3e personne, ne donne jamais mon e-mail, la durée du contrat ni la suite de l'alternance
 - Projet confidentiel Oliphant : seulement la phrase du CV
@@ -76,7 +83,7 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - Pas de chiffres animés. Mode clair en dernier
 
 ## Reste à faire
-1. VPS, domaine et HTTPS, puis la suite des étapes
+1. Finir la mise en ligne sur Render, régler `TRUST_PROXY`, puis CI/CD et monitoring
 
 Plus tard : bouton FR / EN, activité GitHub, bandeau « statut live » après la mise en ligne, mode clair.
 

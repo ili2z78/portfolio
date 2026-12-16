@@ -1,3 +1,4 @@
+# Pour le local. En ligne, c'est render.yaml.
 # Lancer : docker compose up --build -d, puis http://localhost
 name: portfolio
 

@@ -14,6 +14,8 @@ async function logUnanswered(question, { type, lang, score, suggestions }) {
     score: Number(score.toFixed(2)),
     proposé: type === 'maybe' ? suggestions : undefined,
   }
+  // Aussi dans les logs : en ligne, le disque gratuit est effacé à chaque mise en veille
+  console.log('Sans réponse :', JSON.stringify(entry))
   try {
     await fs.mkdir(path.dirname(FILE), { recursive: true })
     await fs.appendFile(FILE, `${JSON.stringify(entry)}\n`)

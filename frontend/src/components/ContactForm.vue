@@ -1,5 +1,6 @@
 <script setup>
 import { nextTick, reactive, ref } from 'vue'
+import { apiUrl, wakeUp } from '../api'
 import Icon from './Icon.vue'
 
 // Mêmes limites dans backend/routes/contact.js
@@ -16,7 +17,8 @@ async function send() {
   state.value = 'sending'
   error.value = ''
   try {
-    const res = await fetch('/api/contact', {
+    await wakeUp()
+    const res = await fetch(apiUrl('/api/contact'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form),

@@ -110,7 +110,7 @@ export const roadmap = [
   { name: 'Agent chatbot', detail: 'Fait maison, sans IA', icon: 'chat', status: 'passed' },
   { name: 'Terminal et penaltys', detail: 'Mini-jeux', icon: 'gamepad', status: 'passed' },
   { name: 'Conteneurs', detail: 'Docker, Compose', icon: 'box', status: 'passed' },
-  { name: 'Mise en ligne', detail: 'VPS, Caddy, HTTPS', icon: 'globe', status: 'pending' },
+  { name: 'Mise en ligne', detail: 'Render, HTTPS', icon: 'globe', status: 'pending' },
   { name: 'CI/CD', detail: 'GitHub Actions', icon: 'loop', status: 'pending' },
   { name: 'Monitoring', detail: 'Uptime Kuma', icon: 'pulse', status: 'pending' },
 ]

@@ -13,3 +13,7 @@ backend/logs/
 .DS_Store
 Thumbs.db
 .idea/
+
+# Notes privées et réglages de l'éditeur
+CLAUDE.local.md
+/.vscode/
