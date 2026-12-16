@@ -2,8 +2,11 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import gsap from 'gsap'
 import { profile } from '../data/profile'
+import { useGames } from '../composables/useGames'
 import { prefersReducedMotion } from '../composables/usePipeline'
+import Icon from './Icon.vue'
 
+const { panel } = useGames()
 const root = ref(null)
 const words = [profile.firstName, profile.lastName]
 let ctx
@@ -55,6 +58,7 @@ onBeforeUnmount(() => ctx?.revert())
         <div data-intro class="mt-7 flex flex-wrap gap-3">
           <a href="#profil" class="btn btn-solid">Lancer le pipeline</a>
           <a href="#contact" class="btn btn-line">Me contacter</a>
+          <button type="button" class="btn group bg-run text-pitch hover:bg-chalk" @click="panel = 'penaltys'"><Icon name="ball" class="size-6 transition-transform duration-500 group-hover:rotate-180" />Tirer un penalty</button>
         </div>
       </div>
 

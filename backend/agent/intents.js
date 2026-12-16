@@ -663,9 +663,9 @@ const intents = [
       es: ['penalti', 'penaltis', 'minijuego'],
     },
     answers: {
-      fr: ['Le bouton « Tirer les penaltys » vous attend sous le but, tout en bas du site. Chaque but débloque une section et une anecdote. Visez près des poteaux !'],
-      en: ['The "Tirer les penaltys" button is waiting under the goal, at the very bottom of the site. Each goal unlocks a section and a fun fact. Aim near the posts!'],
-      es: ['El botón «Tirer les penaltys» le espera debajo de la portería, al final del sitio. Cada gol desbloquea una sección y una curiosidad. ¡Apunte cerca de los postes!'],
+      fr: ['Le bouton « Tirer un penalty » vous attend tout en haut du site. Trois niveaux, un bonus à chaque fois, et le dernier ouvre quelque chose de caché. Visez près des poteaux !'],
+      en: ['The "Tirer un penalty" button is waiting at the very top of the site. Three levels, each with a bonus, and the last one opens something hidden. Aim near the posts!'],
+      es: ['El botón «Tirer un penalty» le espera arriba del todo en el sitio. Tres niveles, cada uno con un premio, y el último abre algo escondido. ¡Apunte cerca de los postes!'],
     },
   },
   {

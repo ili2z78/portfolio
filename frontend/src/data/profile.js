@@ -93,16 +93,6 @@ export const experiences = [
   },
 ]
 
-// Anecdotes gagnées aux penaltys, une par section
-export const bonuses = {
-  profil: "Je joue au foot en club depuis 10 ans. Côté supporter : le Real Madrid et l'OM.",
-  parcours: "Mon premier contact avec la tech : une semaine d'observation chez Orange, en 3e.",
-  stack: 'Hors du terrain technique, je parle français, anglais et espagnol.',
-  projets: 'Neon Labyrinth se joue aussi à deux, en écran partagé.',
-  site: "L'assistant du site n'utilise aucune IA externe : ses réponses sont écrites à la main.",
-  contact: 'Un terminal se cache sur ce site. Sa touche est juste sous Échap.',
-}
-
 // Avancement réel du portfolio : passed | running | pending
 export const roadmap = [
   { name: 'Squelette', detail: 'Vue, Vite, Express', icon: 'layers', status: 'passed' },
