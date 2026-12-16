@@ -7,6 +7,7 @@ import ChatWidget from './components/ChatWidget.vue'
 import ContactForm from './components/ContactForm.vue'
 import ExperienceList from './components/ExperienceList.vue'
 import FormationBoard from './components/FormationBoard.vue'
+import GamesMenu from './components/GamesMenu.vue'
 import GoalNet from './components/GoalNet.vue'
 import HeroSection from './components/HeroSection.vue'
 import Icon from './components/Icon.vue'
@@ -75,6 +76,7 @@ const surprise = ref(false) // le code est bon
   <TheFooter @unlock="surprise = true" />
   <ChatWidget />
   <PenaltyGame v-if="panel === 'penaltys'" />
+  <GamesMenu v-if="panel === 'jeux'" />
   <MatchGame v-if="panel === 'match'" />
   <PipelineGame v-if="panel === 'pipeline'" />
   <QuizGame v-if="panel === 'quiz'" />

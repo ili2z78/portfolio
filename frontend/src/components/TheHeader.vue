@@ -1,9 +1,12 @@
 <script setup>
 import { computed } from 'vue'
+import { useGames } from '../composables/useGames'
 import { usePipeline } from '../composables/usePipeline'
+import Icon from './Icon.vue'
 import StatusIcon from './StatusIcon.vue'
 
 const { stages, statuses } = usePipeline()
+const { panel } = useGames()
 
 // Sur mobile on n'affiche que le job en cours
 const current = computed(
@@ -29,6 +32,7 @@ const current = computed(
           <StatusIcon :status="statuses[current.id]" class="size-4" />
           {{ current.name }}
         </a>
+        <button type="button" class="flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-run transition-colors hover:bg-chalk/10" @click="panel = 'jeux'"><Icon name="gamepad" class="size-5" />Jeux</button>
       </div>
     </nav>
   </header>

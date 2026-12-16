@@ -138,7 +138,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <ModalPanel title="Répare le pipeline" @close="panel = null">
+  <ModalPanel title="Répare le pipeline" game @close="panel = null">
     <template v-if="phase === 'ready'">
       <p class="px-2 text-lg leading-relaxed">Quelqu'un a mélangé les étapes de la CI, et plus rien ne part en production. Remettez les cinq étapes dans l'ordre, le plus vite possible.</p>
       <p class="mt-3 px-2 leading-relaxed text-mist">Glissez les étapes, ou utilisez leurs boutons monter et descendre. Un pipeline lancé dans le mauvais ordre coûte {{ PENALTY }} secondes.</p>

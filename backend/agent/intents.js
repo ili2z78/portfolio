@@ -655,17 +655,17 @@ const intents = [
   },
   {
     id: 'penaltys',
-    label: { fr: 'On tire des penaltys ?', en: 'Fancy some penalties?', es: '¿Tiramos unos penaltis?' },
+    label: { fr: 'À quoi peut-on jouer ici ?', en: 'What games can I play here?', es: '¿A qué se puede jugar aquí?' },
     next: ['foot', 'labyrinthe', 'loisirs'],
     phrases: {
-      fr: ['penalty', 'penaltys', 'tirer des penaltys', 'mini jeu', 'jouer aux penaltys', 'seance de tirs au but'],
-      en: ['penalty shootout', 'mini game', 'penalties'],
-      es: ['penalti', 'penaltis', 'minijuego'],
+      fr: ['penalty', 'penaltys', 'tirer des penaltys', 'mini jeu', 'les mini jeux', 'les jeux du site', 'jouer aux penaltys', 'seance de tirs au but', 'quiz', 'mini match', 'on joue'],
+      en: ['penalty shootout', 'mini game', 'penalties', 'games on this site', 'quiz game'],
+      es: ['penalti', 'penaltis', 'minijuego', 'juegos del sitio'],
     },
     answers: {
-      fr: ['Le bouton « Tirer un penalty » vous attend tout en haut du site. Cinq tirs chacun contre un robot, puis mort subite. Visez près des poteaux, et méfiez-vous : il bluffe !'],
-      en: ['The "Tirer un penalty" button is waiting at the very top of the site. Five shots each against a robot, then sudden death. Aim near the posts, and beware: it bluffs!'],
-      es: ['El botón «Tirer un penalty» le espera arriba del todo en el sitio. Cinco tiros cada uno contra un robot y después muerte súbita. Apunte cerca de los postes y cuidado: ¡el robot engaña!'],
+      fr: ['Ouvrez le menu « Jeux », en haut de la page. Il y en a quatre : une séance de penaltys et un mini-match contre un robot, un quiz sur Ilian, et « Répare le pipeline » contre la montre.'],
+      en: ['Open the "Jeux" menu at the top of the page. There are four: a penalty shootout and a mini match against a robot, a quiz about Ilian, and "Répare le pipeline" against the clock.'],
+      es: ['Abra el menú «Jeux», arriba en la página. Hay cuatro: una tanda de penaltis y un minipartido contra un robot, un quiz sobre Ilian y «Répare le pipeline» contrarreloj.'],
     },
   },
   {

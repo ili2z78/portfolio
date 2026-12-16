@@ -124,11 +124,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <ModalPanel title="Mini-match" @close="panel = null">
-    <div class="mb-3 grid grid-cols-[1fr_auto_1fr] items-center gap-4 rounded-full bg-leaf px-5 py-2">
-      <p class="flex items-center gap-3 font-bold"><span class="size-4 rounded-full bg-pass" />Vous <span class="ml-auto font-mono text-2xl">{{ score.me }}</span></p>
+  <ModalPanel title="Mini-match" game @close="panel = null">
+    <div class="mb-3 grid grid-cols-[1fr_auto_1fr] items-center gap-1 rounded-full bg-leaf px-4 py-2 sm:gap-4 sm:px-5">
+      <p class="flex items-center gap-1.5 text-sm font-bold sm:gap-3 sm:text-base"><span class="size-3.5 shrink-0 rounded-full bg-pass" />Vous <span class="ml-auto font-mono text-2xl">{{ score.me }}</span></p>
       <p class="w-16 text-center font-mono text-lg tabular-nums" :class="clock <= 10 && phase === 'play' ? 'text-run' : 'text-mist'" role="timer">{{ Math.ceil(clock) }} s</p>
-      <p class="flex items-center gap-3 font-bold"><span class="mr-auto font-mono text-2xl">{{ score.bot }}</span>Robot <span class="size-4 rounded-full bg-run" /></p>
+      <p class="flex items-center gap-1.5 text-sm font-bold sm:gap-3 sm:text-base"><span class="mr-auto font-mono text-2xl">{{ score.bot }}</span>Robot <span class="size-3.5 shrink-0 rounded-full bg-run" /></p>
     </div>
 
     <div class="layout">

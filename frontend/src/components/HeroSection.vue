@@ -58,7 +58,7 @@ onBeforeUnmount(() => ctx?.revert())
         <div data-intro class="mt-7 flex flex-wrap gap-3">
           <a href="#profil" class="btn btn-solid">Lancer le pipeline</a>
           <a href="#contact" class="btn btn-line">Me contacter</a>
-          <button type="button" class="btn group bg-run text-pitch hover:bg-chalk" @click="panel = 'penaltys'"><Icon name="ball" class="size-6 transition-transform duration-500 group-hover:rotate-180" />Tirer un penalty</button>
+          <button type="button" class="btn group bg-run text-pitch hover:bg-chalk" @click="panel = 'jeux'"><Icon name="ball" class="size-6 transition-transform duration-500 group-hover:rotate-180" />Jouer</button>
         </div>
       </div>
 

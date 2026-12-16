@@ -66,7 +66,7 @@ const nbsp = (text) => text.replace(/ (?=[?!:»])/g, '\u00a0').replace(/« /g, '
 </script>
 
 <template>
-  <ModalPanel title="Quiz" @close="panel = null">
+  <ModalPanel title="Quiz" game @close="panel = null">
     <ul class="mb-5 flex flex-wrap gap-1.5 px-2" aria-label="Vos réponses">
       <li v-for="n in QUESTIONS" :key="n"><ShotMark :outcome="results[n - 1] === undefined ? null : results[n - 1] ? 'goal' : 'out'" :labels="['pas encore répondu', 'juste', 'faux']" /></li>
     </ul>

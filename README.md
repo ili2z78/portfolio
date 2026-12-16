@@ -61,12 +61,14 @@ npm ci --prefix backend && npm run dev --prefix backend     # API sur le port 30
 npm ci --prefix frontend && npm run dev --prefix frontend   # site sur le port 5173
 ```
 
-Vérifications : `npm test --prefix backend`, et `npm run lint` avec `--prefix backend` ou `--prefix frontend`.
+Vérifications : `npm test` et `npm run lint`, avec `--prefix backend` ou `--prefix frontend`.
 
 ## Fonctionnalités
 
 - **Agent de discussion** : répond aux questions sur mon parcours en français, en anglais et en espagnol. Il n'utilise aucune IA externe : les sujets et les réponses sont écrits à la main, et la recherche tolère les fautes de frappe (distance de Levenshtein).
 - **Penaltys** : une vraie séance contre un robot, cinq tirs chacun puis mort subite. On vise en glissant, et on choisit où plonger.
+- **Mini-match** : un contre un vu de dessus, 60 secondes, au clavier ou au joystick tactile.
+- **Quiz** : dix questions tirées au hasard sur mon parcours, avec une explication après chaque réponse.
 - **Répare le pipeline** : remettre les étapes d'une CI dans l'ordre, contre la montre.
 - **Accessibilité** : les jeux se jouent au clavier et les animations s'effacent avec `prefers-reduced-motion`.
 

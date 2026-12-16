@@ -257,7 +257,7 @@ onBeforeUnmount(() => ctx.revert())
 </script>
 
 <template>
-  <ModalPanel title="Séance de penaltys" @close="panel = null">
+  <ModalPanel title="Séance de penaltys" game @close="panel = null">
     <!-- Le tableau des tirs -->
     <table class="mb-4 w-full rounded-[1.4rem] bg-leaf">
       <caption class="sr-only">Tableau des tirs</caption>
