@@ -75,8 +75,8 @@ onBeforeUnmount(() => observer?.disconnect())
       </li>
     </ul>
 
-    <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
-      <li v-for="(project, i) in others" :key="project.name" data-item :class="i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'">
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <li v-for="project in others" :key="project.name" data-item>
         <article class="card group h-full p-6" @pointermove="tilt" @pointerleave="untilt">
           <span class="blob grid size-16 place-items-center bg-seam text-pass transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12">
             <Icon :name="project.icon" class="size-8 transition-transform duration-500 group-hover:-rotate-12" />

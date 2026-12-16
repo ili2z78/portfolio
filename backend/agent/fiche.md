@@ -42,7 +42,7 @@
 - Certification : Cisco CCNA, Présentation des réseaux (ITNv7), Cisco Networking Academy, 2026.
 
 ## Compétences
-- Langages : Python, JavaScript, PHP, SQL, HTML, CSS.
+- Langages : Python, JavaScript, PHP, Java, SQL, HTML, CSS.
 - Frameworks et outils : Vue.js, React, Node.js, Express, MongoDB, Git, GitHub.
 - Cloud et DevOps : CI/CD, GitLab CI, AWS, Docker, Linux, gestion d'incidents.
 - Langues : français (langue maternelle), anglais (C1), espagnol (C1/C2, courant).
@@ -60,6 +60,7 @@
 ### Développement web et jeu
 - StockMyProducts (EFREI, en groupe) : API REST de gestion de stock en Node.js, Express et MongoDB. Ilian s'est occupé des mouvements de stock et de la mise en place du serveur.
 - MedSearch : application web Vue 3 et Vite avec un back Express, interface bilingue français/anglais.
+- Application Android (EFREI) : développée en Java, connexion et inscription avec Room.
 - Labyrinthe 3D : jeu vidéo personnel en Three.js, avec génération procédurale, trois personnages jouables et multijoueur local en écran partagé. Démo jouable sur ce site. Code : https://github.com/ili2z78/new-repo-3D-
 - Site vitrine sur mesure pour un client particulier.
 - Refonte complète d'un site existant : design, ergonomie et performances.

@@ -1,15 +1,16 @@
 <script setup>
 import { ref } from 'vue'
 import { about, profile } from './data/profile'
+import CertificationCard from './components/CertificationCard.vue'
 import ChatWidget from './components/ChatWidget.vue'
 import ExperienceList from './components/ExperienceList.vue'
+import FormationBoard from './components/FormationBoard.vue'
 import GoalNet from './components/GoalNet.vue'
 import HeroSection from './components/HeroSection.vue'
 import Icon from './components/Icon.vue'
 import PipelineLine from './components/PipelineLine.vue'
 import ProjectCards from './components/ProjectCards.vue'
 import RoadmapBoard from './components/RoadmapBoard.vue'
-import StackList from './components/StackList.vue'
 import StageSection from './components/StageSection.vue'
 import TheHeader from './components/TheHeader.vue'
 
@@ -33,8 +34,9 @@ const goal = ref(null)
       <ExperienceList />
     </StageSection>
 
-    <StageSection id="stack" title="Mes outils" reveal="pop">
-      <StackList />
+    <StageSection id="stack" title="Mes compétences en 4-3-3">
+      <FormationBoard />
+      <CertificationCard />
     </StageSection>
 
     <StageSection id="projets" title="Projets" right>

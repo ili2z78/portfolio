@@ -18,7 +18,7 @@ export const about = [
 export const stages = [
   { id: 'profil', name: 'Profil' },
   { id: 'parcours', name: 'Parcours' },
-  { id: 'stack', name: 'Stack' },
+  { id: 'stack', name: 'Compétences' },
   { id: 'projets', name: 'Projets' },
   { id: 'site', name: 'Ce site' },
   { id: 'contact', name: 'Contact' },
@@ -91,12 +91,6 @@ export const experiences = [
     detail: "Une semaine à découvrir le matériel informatique et les métiers de la tech. C'est ce stage qui m'a donné envie de travailler dans l'informatique.",
     tech: [],
   },
-]
-
-export const stack = [
-  { label: 'En alternance', items: ['GitLab CI', 'Python', 'AWS'] },
-  { label: 'Côté web', items: ['JavaScript', 'Vue', 'React', 'Node', 'Express', 'PHP', 'MongoDB'] },
-  { label: 'Prévu pour déployer ce site', items: ['Docker', 'Caddy', 'GitHub Actions', 'Uptime Kuma'] },
 ]
 
 // Avancement réel du portfolio : passed | running | pending

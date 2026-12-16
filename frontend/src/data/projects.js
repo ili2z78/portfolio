@@ -69,4 +69,11 @@ export const projects = [
     tech: ['Vue 3', 'Vite', 'Express'],
     icon: 'search',
   },
+  {
+    name: 'Application Android',
+    context: 'EFREI',
+    text: 'Une application mobile avec connexion et inscription, dont les comptes sont gérés avec Room.',
+    tech: ['Java', 'Android', 'Room'],
+    icon: 'phone',
+  },
 ]

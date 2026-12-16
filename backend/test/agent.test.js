@@ -39,6 +39,8 @@ const withTypos = {
   'il aime le fout': 'foot',
   'c koi repo odit': 'repoaudit',
   'recete de crepe': 'horssujet',
+  'il connai java ?': 'java',
+  'il fait du javascrypt': 'web',
   'wat r his skils': 'competences',
   'where does he wrok': 'cagip',
   'tell me abuot his projcts': 'projets',

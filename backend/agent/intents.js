@@ -221,9 +221,9 @@ const intents = [
       es: ['sus habilidades', 'que sabe hacer', 'que herramientas usa', 'lenguajes de programacion', 'que tecnologias conoce'],
     },
     answers: {
-      fr: ["Côté DevOps : CI/CD, GitLab CI, AWS, Docker, Linux et gestion d'incidents. Côté code : Python, JavaScript, PHP et SQL, avec Vue.js, React, Node.js, Express et MongoDB."],
-      en: ['On the DevOps side: CI/CD, GitLab CI, AWS, Docker, Linux and incident handling. On the code side: Python, JavaScript, PHP and SQL, with Vue.js, React, Node.js, Express and MongoDB.'],
-      es: ['En DevOps: CI/CD, GitLab CI, AWS, Docker, Linux y gestión de incidentes. En código: Python, JavaScript, PHP y SQL, con Vue.js, React, Node.js, Express y MongoDB.'],
+      fr: ["Côté DevOps : CI/CD, GitLab CI, AWS, Docker, Linux et gestion d'incidents. Côté code : Python, JavaScript, PHP, Java et SQL, avec Vue.js, React, Node.js, Express et MongoDB."],
+      en: ['On the DevOps side: CI/CD, GitLab CI, AWS, Docker, Linux and incident handling. On the code side: Python, JavaScript, PHP, Java and SQL, with Vue.js, React, Node.js, Express and MongoDB.'],
+      es: ['En DevOps: CI/CD, GitLab CI, AWS, Docker, Linux y gestión de incidentes. En código: Python, JavaScript, PHP, Java y SQL, con Vue.js, React, Node.js, Express y MongoDB.'],
     },
   },
   {
@@ -283,6 +283,20 @@ const intents = [
     },
   },
   {
+    id: 'java',
+    label: { fr: 'Fait-il du Java ?', en: 'Does he use Java?', es: '¿Usa Java?' },
+    phrases: {
+      fr: ['java', 'il connait java', 'il code en java', 'android', 'application android', 'application mobile', 'projet android', 'room'],
+      en: ['does he know java', 'android app', 'mobile app'],
+      es: ['conoce java', 'aplicacion android', 'aplicacion movil'],
+    },
+    answers: {
+      fr: ["Oui : à l'EFREI, il a fait une application Android en Java, avec connexion et inscription gérées avec Room."],
+      en: ['Yes: at EFREI he made an Android app in Java, with sign-in and sign-up handled with Room.'],
+      es: ['Sí: en EFREI hizo una aplicación Android en Java, con inicio de sesión y registro gestionados con Room.'],
+    },
+  },
+  {
     id: 'cicd',
     label: { fr: 'Quelle expérience en CI/CD ?', en: 'What CI/CD experience?', es: '¿Qué experiencia en CI/CD?' },
     phrases: {
@@ -327,7 +341,7 @@ const intents = [
   {
     id: 'autretechno',
     phrases: {
-      fr: ['kubernetes', 'terraform', 'ansible', 'azure', 'gcp', 'jenkins', 'java', 'angular', 'rust', 'golang', 'symfony', 'laravel', 'typescript', 'prometheus', 'grafana', 'il connait kubernetes', 'il connait terraform', 'kubernetes et terraform', 'il maitrise kubernetes et terraform'],
+      fr: ['kubernetes', 'terraform', 'ansible', 'azure', 'gcp', 'jenkins', 'angular', 'rust', 'golang', 'symfony', 'laravel', 'typescript', 'prometheus', 'grafana', 'il connait kubernetes', 'il connait terraform', 'kubernetes et terraform', 'il maitrise kubernetes et terraform'],
       en: ['does he know kubernetes', 'does he use terraform'],
       es: ['conoce kubernetes', 'usa terraform'],
     },
@@ -348,9 +362,9 @@ const intents = [
       es: ['sus proyectos', 'que proyectos ha hecho', 'proyectos personales'],
     },
     answers: {
-      fr: ["Côté DevOps : repoaudit (audit de dépôts GitHub), la réparation d'un serveur Debian et un projet Docker + CI/CD. Côté web et jeu : StockMyProducts, MedSearch et un labyrinthe 3D. Demandez-moi celui qui vous intéresse !"],
-      en: ['DevOps: repoaudit (GitHub repository audits), a Debian server repair and a Docker + CI/CD project. Web and games: StockMyProducts, MedSearch and a 3D maze. Ask me about any of them!'],
-      es: ['DevOps: repoaudit (auditoría de repositorios GitHub), la reparación de un servidor Debian y un proyecto Docker + CI/CD. Web y juegos: StockMyProducts, MedSearch y un laberinto 3D. ¡Pregúnteme por el que le interese!'],
+      fr: ["Côté DevOps : repoaudit (audit de dépôts GitHub), la réparation d'un serveur Debian et un projet Docker + CI/CD. Côté web, mobile et jeu : StockMyProducts, MedSearch, une application Android et un labyrinthe 3D. Demandez-moi celui qui vous intéresse !"],
+      en: ['DevOps: repoaudit (GitHub repository audits), a Debian server repair and a Docker + CI/CD project. Web, mobile and games: StockMyProducts, MedSearch, an Android app and a 3D maze. Ask me about any of them!'],
+      es: ['DevOps: repoaudit (auditoría de repositorios GitHub), la reparación de un servidor Debian y un proyecto Docker + CI/CD. Web, móvil y juegos: StockMyProducts, MedSearch, una aplicación Android y un laberinto 3D. ¡Pregúnteme por el que le interese!'],
     },
   },
   {
