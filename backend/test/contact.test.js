@@ -2,6 +2,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const express = require('express')
 const mailer = require('../mailer')
+const { contactMail } = require('../mail-template')
 
 const valid = { name: 'Ada', email: 'ada@example.com', message: 'Bonjour !', website: '' }
 
@@ -62,10 +63,21 @@ test('sans clé dans le .env : 503', async (t) => {
   assert.equal((await post(valid)).status, 503)
 })
 
-test("l'e-mail envoyé à Resend : texte brut, réponse vers le visiteur", async (t) => {
+test("l'e-mail envoyé à Resend : réponse vers le visiteur, image jointe", async (t) => {
   t.mock.method(globalThis, 'fetch', async () => new Response('{}'))
   await mailer.sendContact(valid)
   const body = JSON.parse(fetch.mock.calls[0].arguments[1].body)
   assert.equal(body.reply_to, 'ada@example.com')
-  assert.equal(body.html, undefined)
+  assert.equal(body.subject, '⚽ Nouveau message de Ada via ton portfolio')
+  assert.ok(body.html.includes(`cid:${body.attachments[0].content_id}`))
+  assert.ok(body.text.includes('Bonjour !'))
+})
+
+test('template : rien de ce que tape le visiteur ne devient du HTML', () => {
+  const evil = '<img src=x onerror=alert(1)>'
+  const { html, text } = contactMail({ name: evil, email: `a"b'&?cc=x@example.com`, message: `${evil}\nligne 2`, date: new Date('2026-12-16T11:05:00Z') })
+  assert.ok(!html.includes('<img src=x'))
+  assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;<br>ligne 2'))
+  assert.ok(html.includes('mailto:a%22b&#39;%26%3Fcc%3Dx@example.com?subject='))
+  assert.match(text, /mercredi 16 décembre 2026 .*12:05/) // heure de Paris
 })
