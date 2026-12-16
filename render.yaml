@@ -16,7 +16,7 @@ services:
       - key: FRONTEND_URL # adresses du site, séparées par des virgules
         sync: false
       - key: TRUST_PROXY # nombre de proxys devant l'API, à régler d'après les logs
-        value: "1"
+        value: "3"
 
   - type: web
     name: portfolio-ilian

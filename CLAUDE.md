@@ -26,7 +26,7 @@ Portfolio perso très moderne et animé, déployé en ligne, pour montrer mes co
 ## État actuel (16 décembre 2026)
 Étapes 1 à 5 finies et testées (36 tests du back, parcours du site dans Chrome sur ordinateur et mobile). Mail de contact reçu pour de vrai avec le premier modèle ; le nouveau modèle HTML a été envoyé, à valider dans Gmail.
 
-Dépôt public : https://github.com/ili2z78/portfolio, branche `main`. Le site n'est pas encore en ligne : `portfolio-ilian.onrender.com` et `portfolio-ilian-api.onrender.com` répondaient 404.
+Dépôt public : https://github.com/ili2z78/portfolio, branche `main`. Site en ligne : https://portfolio-ilian-jp46.onrender.com (le nom `portfolio-ilian` était pris). API : https://portfolio-ilian-api.onrender.com
 
 ### Git
 - Auteur des commits : adresse GitHub noreply (réglée dans ce dépôt). Historique réécrit avant le premier push : sans e-mail, ancien CV ni prénoms
@@ -79,7 +79,7 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - 100 % gratuit, sans carte : front en site statique, back en Docker `plan: free`. docker-compose et Caddy servent seulement en local
 - `frontend/src/api.js` : adresse du back (`VITE_API_URL`, vide en local) et réveil du back à l'ouverture de la page. Le chat affiche « L'agent se réveille… » après 2,5 s
 - `FRONTEND_URL` : adresses autorisées par le CORS, séparées par des virgules
-- `TRUST_PROXY` : 1 par défaut. Au premier appel, le back écrit dans ses logs le nombre d'adresses reçues : c'est la valeur à mettre
+- `TRUST_PROXY` : 1 par défaut (local), 3 sur Render, valeur lue dans les logs (`Proxys : N adresse(s)`)
 - Le back s'endort après 15 min : compteurs et disque repartent de zéro. Questions sans réponse : les lire dans les logs Render
 
 ### Choix pris
@@ -94,10 +94,10 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 ## Reste à faire
 1. **Render** : compte avec GitHub, offre Hobby, New > Blueprint, dépôt `portfolio`. Si une carte bancaire est demandée, s'arrêter
    - `RESEND_API_KEY` et `CONTACT_TO` : copiés depuis `backend/.env`
-   - `FRONTEND_URL` : `https://portfolio-ilian.onrender.com,https://ilian.is-a.dev`
+   - `FRONTEND_URL` : `https://portfolio-ilian-jp46.onrender.com,https://ilian.is-a.dev`
    - `VITE_API_URL` : `https://portfolio-ilian-api.onrender.com`
    - Vérifier que l'API est en Free. Si un nom était pris, corriger les adresses et redéployer les deux services
-2. **`TRUST_PROXY`** : dans les logs de l'API, lire `Proxys : N adresse(s)`. Si N n'est pas 1, mettre N dans `render.yaml`. Sinon tous les visiteurs risquent de partager la même limite de messages
+2. **`TRUST_PROXY`** : fait, 3 dans `render.yaml`. Vérifier dans les logs, après redéploiement, que `TRUST_PROXY vaut 3`
 3. **Tester en ligne** : réveil du back, chat, formulaire, jeux
 4. **ilian.is-a.dev** : nom libre le 16 décembre. Ajouter le domaine dans Render (site statique), puis pull request avec `domains/ilian.json` : `owner.username` et un `CNAME` vers le site statique, sans mon e-mail. Leur règlement interdit les demandes générées par IA : je l'écris moi-même
 5. **Textes** une fois en ligne : « Mise en ligne » en `passed` dans `profile.js`, réponses « site » dans `intents.js`, `fiche.md`
