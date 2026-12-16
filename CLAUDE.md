@@ -24,7 +24,15 @@ Portfolio perso très moderne et animé, déployé en ligne, pour montrer mes co
 8. Monitoring
 
 ## État actuel (16 décembre 2026)
-Travail en local sur `master`. Aucun dépôt GitHub distant pour l'instant.
+Étapes 1 à 5 finies et testées (36 tests du back, parcours du site dans Chrome sur ordinateur et mobile). Mail de contact reçu pour de vrai avec le premier modèle ; le nouveau modèle HTML a été envoyé, à valider dans Gmail.
+
+Dépôt public : https://github.com/ili2z78/portfolio, branche `main`. Le site n'est pas encore en ligne : `portfolio-ilian.onrender.com` et `portfolio-ilian-api.onrender.com` répondaient 404.
+
+### Git
+- Auteur des commits : adresse GitHub noreply (réglée dans ce dépôt). Historique réécrit avant le premier push : sans e-mail, ancien CV ni prénoms
+- Sauvegarde de l'ancien historique : `portfolio-ancien-historique.bundle`, dans le dossier parent. Ne jamais la publier
+- Ce fichier est public : tout ce qui est privé va dans `CLAUDE.local.md`
+- Commiter seulement quand je le demande. `.vscode/` est ignoré
 
 Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix frontend` (port 5173, proxy `/api`). Tests : `npm test` dans `backend/`.
 
@@ -33,7 +41,8 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - Sections : Profil, Parcours, Compétences, Projets, Ce site, Contact
 - Contenu à modifier : `data/profile.js` (parcours, avancement), `data/projects.js` (cartes), `data/skills.js` (compo 4-3-3, certification)
 - `PipelineLine.vue` : ligne et ballon ; `StageSection.vue` : arrivée des sections ; `FormationBoard.vue` : compo ; `ChatWidget.vue` et `Avatar.vue` : chat et avatar à 6 expressions
-- `ProjectScreen.vue` : écran à onglets des grandes cartes (sorties réelles ou image)
+- `ProjectScreen.vue` : écran à onglets des grandes cartes (sorties réelles ou image). Grandes cartes : Neon Labyrinth, repoaudit, DEV_Security, projet Linux, Agilité (`wide`, captures dans `public/projets/agilite/`)
+- GitHub : « Voir le code » sur les cartes qui ont un dépôt, « Voir mon GitHub » dans Contact, nulle part ailleurs sauf si on le demande au chat
 - Jeux : `useGames.js` (état partagé), `ModalPanel.vue` (fenêtre commune), `PenaltyGame.vue`, `TerminalWindow.vue`, commandes dans `data/commands.js`. Chaque but débloque une section et une anecdote (`bonuses` dans `profile.js`), mais tout le site reste lisible sans jouer
 - `ContactForm.vue` : formulaire et confirmation animée
 - Démo jouable du labyrinthe dans `public/demos/labyrinthe/`, vidéo dans `public/projets/`
@@ -49,9 +58,9 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - `intents.js` : sujets, formulations et réponses FR/EN/ES ; `dictionary.js` : SMS et synonymes ; `matcher.js` : normalisation, Levenshtein, score ; `index.js` : langue, décision, humeur de l'avatar
 - `next` dans chaque sujet : questions proposées après la réponse. Le front retire celles déjà posées et en montre 3
 - `fiche.md` : source de référence sur moi, non lue par le code. À tenir à jour avec `intents.js`
-- Questions sans réponse : `backend/logs/questions-sans-reponse.jsonl`, sans IP, ignoré par git
+- Questions sans réponse : `backend/logs/questions-sans-reponse.jsonl` et sortie du serveur, sans IP, ignoré par git
 - Limites (`routes/chat.js`) : 20 messages par minute et 200 par jour par IP, 5 000 par jour pour le site, 500 caractères. Compteurs en mémoire
-- `trust proxy` à 1 : le port 3000 ne devra pas être accessible depuis Internet
+- `trust proxy` réglable avec `TRUST_PROXY` (voir « En ligne »)
 
 ### Contact (`backend/routes/contact.js`, `backend/mailer.js`)
 - Envoi par Resend, `reply_to` vers le visiteur. `mail-template.js` : objet, HTML (tableaux, styles en ligne, texte du visiteur échappé) et version texte. `assets/mail-entete.jpg` : bandeau joint au mail (`cid:`), car Gmail n'affiche pas le SVG. `.env` : `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` (facultatif)
@@ -83,7 +92,17 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - Pas de chiffres animés. Mode clair en dernier
 
 ## Reste à faire
-1. Finir la mise en ligne sur Render, régler `TRUST_PROXY`, puis CI/CD et monitoring
+1. **Render** : compte avec GitHub, offre Hobby, New > Blueprint, dépôt `portfolio`. Si une carte bancaire est demandée, s'arrêter
+   - `RESEND_API_KEY` et `CONTACT_TO` : copiés depuis `backend/.env`
+   - `FRONTEND_URL` : `https://portfolio-ilian.onrender.com,https://ilian.is-a.dev`
+   - `VITE_API_URL` : `https://portfolio-ilian-api.onrender.com`
+   - Vérifier que l'API est en Free. Si un nom était pris, corriger les adresses et redéployer les deux services
+2. **`TRUST_PROXY`** : dans les logs de l'API, lire `Proxys : N adresse(s)`. Si N n'est pas 1, mettre N dans `render.yaml`. Sinon tous les visiteurs risquent de partager la même limite de messages
+3. **Tester en ligne** : réveil du back, chat, formulaire, jeux
+4. **ilian.is-a.dev** : nom libre le 16 décembre. Ajouter le domaine dans Render (site statique), puis pull request avec `domains/ilian.json` : `owner.username` et un `CNAME` vers le site statique, sans mon e-mail. Leur règlement interdit les demandes générées par IA : je l'écris moi-même
+5. **Textes** une fois en ligne : « Mise en ligne » en `passed` dans `profile.js`, réponses « site » dans `intents.js`, `fiche.md`
+6. **CI/CD** avec GitHub Actions (tests, build), puis déploiement seulement si la CI est verte (`autoDeployTrigger: checksPass` dans `render.yaml`)
+7. **Monitoring** avec Uptime Kuma : il lui faut une machine allumée, trouver une solution gratuite
 
 Plus tard : bouton FR / EN, activité GitHub, bandeau « statut live » après la mise en ligne, mode clair.
 
