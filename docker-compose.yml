@@ -1,0 +1,35 @@
+# Lancer : docker compose up --build -d, puis http://localhost
+name: portfolio
+
+services:
+  back:
+    build: ./backend
+    env_file: ./backend/.env # lu au démarrage, jamais copié dans l'image
+    environment:
+      PORT: 3000 # celui qu'attendent Caddy et le healthcheck
+    volumes:
+      - logs:/app/logs
+    init: true # transmet l'arrêt à Node : il se ferme tout de suite
+    restart: unless-stopped
+
+  front:
+    build: ./frontend
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80" # le seul port ouvert : celui du back n'est pas publié
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # certificats HTTPS, plus tard
+    depends_on:
+      back:
+        condition: service_healthy
+      front:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  logs:
+  caddy_data:

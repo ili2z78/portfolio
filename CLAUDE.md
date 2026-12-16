@@ -18,7 +18,7 @@ Portfolio perso très moderne et animé, déployé sur un vrai serveur, pour mon
 2. Site animé : fait
 3. Agent chatbot : fait
 4. Terminal + mini-jeu foot : fait
-5. Docker
+5. Docker : fait
 6. VPS + domaine + HTTPS
 7. CI/CD
 8. Monitoring
@@ -54,9 +54,17 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - `trust proxy` à 1 : le port 3000 ne devra pas être accessible depuis Internet
 
 ### Contact (`backend/routes/contact.js`, `backend/mailer.js`)
-- Envoi par Resend, texte brut, `reply_to` vers le visiteur. `.env` : `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` (facultatif)
+- Envoi par Resend, `reply_to` vers le visiteur. `mail-template.js` : objet, HTML (tableaux, styles en ligne, texte du visiteur échappé) et version texte. `assets/mail-entete.jpg` : bandeau joint au mail (`cid:`), car Gmail n'affiche pas le SVG. `.env` : `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` (facultatif)
 - Sans domaine vérifié, Resend n'envoie qu'à l'adresse du compte
 - Limites : 5 envois par heure et par IP, 80 par jour pour le site, champ piège `website`, longueurs max (les mêmes dans `ContactForm.vue`)
+
+### Docker
+- Lancer : `docker compose up --build -d`, puis http://localhost. Arrêter : `docker compose down` (ne pas ajouter `-v`, qui efface les logs)
+- Trois services : `caddy` (porte d'entrée, seul port publié : 80), `front` (Caddy + fichiers construits), `back` (Node, utilisateur `node`)
+- `caddy/Caddyfile` : `/api/*` vers `back:3000`, le reste vers `front:80`. `frontend/Caddyfile` : fichiers statiques et cache
+- `.env` lu au démarrage avec `env_file`, exclu des images par `.dockerignore`
+- Questions sans réponse dans le volume `logs`
+- Si le build du front échoue avec « Cannot find native binding » : téléchargement raté gardé en cache, relancer avec `docker compose build --no-cache front`
 
 ### Choix pris
 - L'agent parle de moi à la 3e personne, ne donne jamais mon e-mail, la durée du contrat ni la suite de l'alternance
@@ -68,7 +76,7 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - Pas de chiffres animés. Mode clair en dernier
 
 ## Reste à faire
-1. Docker, puis la suite des étapes
+1. VPS, domaine et HTTPS, puis la suite des étapes
 
 Plus tard : bouton FR / EN, activité GitHub, bandeau « statut live » après la mise en ligne, mode clair.
 

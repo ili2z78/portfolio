@@ -1,0 +1,8 @@
+# Jamais dans l'image : les secrets arrivent au démarrage, avec env_file
+.env
+.env.*
+node_modules
+logs
+test
+Dockerfile
+.dockerignore

@@ -267,9 +267,9 @@ const intents = [
       es: ['conoce docker', 'contenedores'],
     },
     answers: {
-      fr: ["Oui, dans un projet DevOps en groupe à l'EFREI : conteneurisation avec Docker, pipelines CI/CD et notifications sur Discord. Docker est aussi prévu pour déployer ce site."],
-      en: ['Yes, in a group DevOps project at EFREI: containerisation with Docker, CI/CD pipelines and Discord notifications. Docker is also planned for deploying this site.'],
-      es: ['Sí, en un proyecto DevOps en grupo en EFREI: contenedores con Docker, pipelines CI/CD y notificaciones en Discord. También está previsto usar Docker para desplegar este sitio.'],
+      fr: ["Oui, dans un projet DevOps en groupe à l'EFREI : conteneurisation avec Docker, pipelines CI/CD et notifications sur Discord. Ce site tourne aussi dans des conteneurs Docker."],
+      en: ['Yes, in a group DevOps project at EFREI: containerisation with Docker, CI/CD pipelines and Discord notifications. This site also runs in Docker containers.'],
+      es: ['Sí, en un proyecto DevOps en grupo en EFREI: contenedores con Docker, pipelines CI/CD y notificaciones en Discord. Este sitio también funciona en contenedores Docker.'],
     },
   },
   {
@@ -519,9 +519,9 @@ const intents = [
       es: ['este sitio', 'como hizo esta pagina', 'este portfolio'],
     },
     answers: {
-      fr: ['Le front est en Vue 3, Vite, Tailwind et GSAP, le back en Node.js et Express. Le concept : un pipeline CI/CD dessiné comme un terrain de foot, avec une séance de penaltys. La suite prévue : Docker, un VPS avec Caddy, GitHub Actions et Uptime Kuma.'],
-      en: ['The front end uses Vue 3, Vite, Tailwind and GSAP, the back end Node.js and Express. The concept: a CI/CD pipeline drawn as a football pitch, with a penalty shootout. Planned next: Docker, a VPS with Caddy, GitHub Actions and Uptime Kuma.'],
-      es: ['El front está hecho con Vue 3, Vite, Tailwind y GSAP, y el back con Node.js y Express. El concepto: un pipeline CI/CD dibujado como un campo de fútbol, con una tanda de penaltis. Próximos pasos: Docker, un VPS con Caddy, GitHub Actions y Uptime Kuma.'],
+      fr: ['Le front est en Vue 3, Vite, Tailwind et GSAP, le back en Node.js et Express. Le concept : un pipeline CI/CD dessiné comme un terrain de foot, avec une séance de penaltys. Le tout tourne dans des conteneurs Docker. La suite prévue : un VPS avec Caddy, GitHub Actions et Uptime Kuma.'],
+      en: ['The front end uses Vue 3, Vite, Tailwind and GSAP, the back end Node.js and Express. The concept: a CI/CD pipeline drawn as a football pitch, with a penalty shootout. It all runs in Docker containers. Planned next: a VPS with Caddy, GitHub Actions and Uptime Kuma.'],
+      es: ['El front está hecho con Vue 3, Vite, Tailwind y GSAP, y el back con Node.js y Express. El concepto: un pipeline CI/CD dibujado como un campo de fútbol, con una tanda de penaltis. Todo funciona en contenedores Docker. Próximos pasos: un VPS con Caddy, GitHub Actions y Uptime Kuma.'],
     },
   },
 

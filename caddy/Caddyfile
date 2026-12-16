@@ -1,0 +1,11 @@
+# Porte d'entrée du site, seul service joignable de l'extérieur
+# À la mise en ligne : remplacer :80 par le nom de domaine, Caddy activera le HTTPS
+:80 {
+	handle /api/* {
+		reverse_proxy back:3000
+	}
+
+	handle {
+		reverse_proxy front:80
+	}
+}
