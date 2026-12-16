@@ -15,6 +15,7 @@ import PenaltyGame from './components/PenaltyGame.vue'
 import PipelineGame from './components/PipelineGame.vue'
 import PipelineLine from './components/PipelineLine.vue'
 import ProjectCards from './components/ProjectCards.vue'
+import QuizGame from './components/QuizGame.vue'
 import RiddlePanel from './components/RiddlePanel.vue'
 import RoadmapBoard from './components/RoadmapBoard.vue'
 import SecretReveal from './components/SecretReveal.vue'
@@ -76,6 +77,7 @@ const surprise = ref(false) // le code est bon
   <PenaltyGame v-if="panel === 'penaltys'" />
   <MatchGame v-if="panel === 'match'" />
   <PipelineGame v-if="panel === 'pipeline'" />
+  <QuizGame v-if="panel === 'quiz'" />
   <RiddlePanel v-if="riddle" :riddle="riddle" @close="riddle = null" />
   <SecretReveal v-if="surprise" @open="panel = 'terminal'" @done="surprise = false" />
   <TerminalWindow v-if="panel === 'terminal'" />

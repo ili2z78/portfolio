@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { PENALTY, steps } from '../data/pipeline-game'
+import { shuffle } from '../composables/shuffle'
 import { load, save } from '../composables/storage'
 import { useGames } from '../composables/useGames'
 import { prefersReducedMotion } from '../composables/usePipeline'
@@ -29,14 +30,10 @@ const clock = (seconds) => `${seconds.toFixed(1).replace('.', ',')} s`
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const locked = computed(() => phase.value !== 'play')
 
-function shuffle() {
-  const mixed = [...steps]
-  for (let i = mixed.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[mixed[i], mixed[j]] = [mixed[j], mixed[i]]
-  }
-  // Jamais déjà presque rangé : au moins trois étapes mal placées
-  return mixed.filter((step, i) => step !== steps[i]).length >= 3 ? mixed : shuffle()
+// Jamais déjà presque rangé : au moins trois étapes mal placées
+function mix() {
+  const mixed = shuffle(steps)
+  return mixed.filter((step, i) => step !== steps[i]).length >= 3 ? mixed : mix()
 }
 
 // --- Chrono ---------------------------------------------------------------
@@ -53,7 +50,7 @@ function pause() {
 
 async function start() {
   clearInterval(timer)
-  order.value = shuffle()
+  order.value = mix()
   statuses.value = {}
   elapsed.value = 0
   record.value = false
