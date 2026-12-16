@@ -27,6 +27,14 @@ const launcher = ref(null)
 // Pendant qu'il écrit il réfléchit, sinon il garde l'humeur de sa dernière réponse
 const mood = computed(() => (busy.value ? 'thinking' : (messages.value.findLast((m) => m.from === 'agent')?.mood ?? 'happy')))
 
+// Les questions déjà posées ne sont pas reproposées, sauf s'il n'en reste plus
+function freshQuestions(questions) {
+  if (!messages.value.length) return questions // l'accueil les montre toutes
+  const asked = new Set(messages.value.filter((m) => m.from === 'visitor').map((m) => m.text))
+  const fresh = questions.filter((question) => !asked.has(question))
+  return (fresh.length ? fresh : questions).slice(0, 3)
+}
+
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 // Une réponse plus longue met un peu plus de temps à « s'écrire »
 const typingTime = (text) => 700 + Math.min(text.length * 5, 1100)
@@ -49,7 +57,7 @@ async function call(url, options) {
     const res = await fetch(url, options)
     const data = await res.json()
     if (res.ok) lang.value = data.lang
-    answer = { text: data.reply ?? data.error, mood: res.ok ? data.mood : 'unsure', suggestions: data.suggestions ?? [] }
+    answer = { text: data.reply ?? data.error, mood: res.ok ? data.mood : 'unsure', suggestions: freshQuestions(data.suggestions ?? []) }
   } catch {
     answer = { text: ui[lang.value].offline, mood: 'unsure', suggestions: [] }
   }

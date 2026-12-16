@@ -55,7 +55,8 @@
   - Part d'Ilian : diagnostic et réparation de deux pannes du serveur (un service systemd et le routage IP via ip_forward), écriture d'une partie du pare-feu nftables, assemblage de la fiche d'intervention finale.
 - repoaudit (ESGI, en groupe, 2026) : outil Python qui audite l'hygiène de dépôts GitHub (CI, README, licence, protection de branche). Code : https://github.com/ili2z78/audit-hygiene-depots
   - Part d'Ilian : la partie API GitHub (récupération paginée des dépôts, vérification de la protection de branche, gestion des erreurs et du quota de l'API, mode enregistrement/rejeu pour tester sans réseau) et le workflow CI.
-- Réseau Cisco (ESGI, en binôme, 2026) : réseau d'entreprise multi-sites sur Packet Tracer, avec démo en soutenance.
+- DEV_Security, réseau Cisco (ESGI, en binôme, 2026) : réseau d'une entreprise fictive sur Packet Tracer, un siège à Paris et quatre agences (Rennes, Strasbourg, Nice, Marseille) reliées en étoile. Adressage VLSM, DHCP, OSPF avec authentification, ACL et VPN IPsec entre le siège et chaque agence. Démo en soutenance.
+- Agilité (ESGI, en groupe de trois, 2026) : soutenance en jeu de rôle « Le Match : V contre Agile ». Leur équipe, Sprint & Associés, doit convaincre un dirigeant attaché au cycle en V de passer à Scrum. Lean Canvas de TerrainGo, une appli de réservation de terrains de foot.
 
 ### Développement web et jeu
 - StockMyProducts (EFREI, en groupe) : API REST de gestion de stock en Node.js, Express et MongoDB. Ilian s'est occupé des mouvements de stock et de la mise en place du serveur.
@@ -74,10 +75,11 @@
 
 ## Ce site
 - Idée : le portfolio est un pipeline CI/CD dessiné comme un terrain de foot. Un ballon suit la ligne au scroll et finit au but.
-- Déjà en place : front Vue 3, Vite, Tailwind et GSAP ; API Node.js et Express ; cet assistant, codé à la main, sans IA externe.
-- Prévu, pas encore fait : mini-jeux, Docker, hébergement sur un VPS avec Caddy et HTTPS, déploiement automatique avec GitHub Actions, monitoring avec Uptime Kuma.
+- Déjà en place : front Vue 3, Vite, Tailwind et GSAP ; API Node.js et Express ; cet assistant, codé à la main, sans IA externe ; un formulaire de contact ; un terminal caché (touche ²) et une séance de penaltys.
+- Prévu, pas encore fait : Docker, hébergement sur un VPS avec Caddy et HTTPS, déploiement automatique avec GitHub Actions, monitoring avec Uptime Kuma.
 
 ## Contact
+- Formulaire dans la section Contact du site.
 - GitHub : https://github.com/ili2z78
 - LinkedIn : https://linkedin.com/in/ilian-arichi
 - CV : à télécharger dans la section Contact du site.

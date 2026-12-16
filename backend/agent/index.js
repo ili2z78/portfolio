@@ -9,7 +9,7 @@ const NO_BUTTON = 0.55 // note suffisante pour un sujet sans bouton (hors sujet�
 const LEAD = 0.06 // avance minimale sur le 2e sujet pour être sûr
 
 const byId = new Map(intents.map((intent) => [intent.id, intent]))
-const STARTERS = ['ilian', 'cagip', 'projets', 'competences', 'foot', 'contact']
+const STARTERS = ['ilian', 'cagip', 'projets', 'competences', 'penaltys', 'contact']
 const FALLBACKS = ['parcours', 'projets', 'competences']
 
 const texts = {
@@ -33,7 +33,7 @@ const texts = {
 }
 
 // Expression de l'avatar, selon le sujet ou à défaut le type de réponse
-const moods = { horssujet: 'offside', secret: 'wink', foot: 'excited', salut: 'excited', contrat: 'unsure', autretechno: 'unsure' }
+const moods = { horssujet: 'offside', secret: 'wink', foot: 'excited', penaltys: 'excited', salut: 'excited', contrat: 'unsure', autretechno: 'unsure' }
 
 const LANGUAGES = Object.keys(texts)
 const pick = (list) => list[Math.floor(Math.random() * list.length)]
@@ -76,8 +76,8 @@ function respond(message, previous = 'fr') {
   const needed = first && !byId.get(first.id).label ? NO_BUTTON : SURE
 
   if (first && score >= needed && score - (second?.score ?? 0) >= LEAD) {
-    const suggestions = ['horssujet', 'salut'].includes(first.id) ? labels(FALLBACKS, lang) : []
-    return { type: 'answer', mood: moods[first.id] ?? 'happy', intent: first.id, score, lang, reply: pick(byId.get(first.id).answers[lang]), suggestions }
+    const { answers, next } = byId.get(first.id)
+    return { type: 'answer', mood: moods[first.id] ?? 'happy', intent: first.id, score, lang, reply: pick(answers[lang]), suggestions: labels(next, lang) }
   }
 
   const close = ranking.filter((entry) => entry.score >= MAYBE && byId.get(entry.id).label).slice(0, 3)

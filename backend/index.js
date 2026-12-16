@@ -4,6 +4,7 @@ require('dotenv').config({ quiet: true })
 const express = require('express')
 const cors = require('cors')
 const chatRouter = require('./routes/chat')
+const contactRouter = require('./routes/contact')
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -22,6 +23,7 @@ app.get('/api/health', (req, res) => {
 })
 
 app.use('/api/chat', chatRouter)
+app.use('/api/contact', contactRouter)
 
 // Dernier filet : une erreur renvoie du JSON, sans détail technique
 app.use((error, req, res, next) => {

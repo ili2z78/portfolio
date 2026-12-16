@@ -3,6 +3,7 @@
 // Pour ajouter un sujet, copier un bloc :
 //   id       nom unique
 //   label    texte du bouton (sans label, le sujet n'est jamais proposé en bouton)
+//   next     sujets proposés en boutons après la réponse (3 affichés au plus)
 //   phrases  façons de poser la question. Inutile d'écrire les fautes ni tous les
 //            synonymes : le matcher s'en charge (voir dictionary.js)
 //   answers  une ou plusieurs réponses par langue, tirées au hasard
@@ -14,6 +15,7 @@ const intents = [
   // --- Conversation ---
   {
     id: 'salut',
+    next: ['ilian', 'projets', 'foot', 'parcours'],
     phrases: {
       fr: ['salut', 'bonjour', 'salut cava', 'cava', 'comment allez vous', 'comment tu vas'],
       en: ['hello', 'hello how are you', 'how are you'],
@@ -30,6 +32,7 @@ const intents = [
   },
   {
     id: 'merci',
+    next: ['projets', 'competences', 'contact', 'foot'],
     phrases: {
       fr: ['merci', 'merci beaucoup', 'super merci', 'ok merci', 'top', 'parfait'],
       en: ['thanks', 'thank you very much', 'great thanks'],
@@ -43,6 +46,7 @@ const intents = [
   },
   {
     id: 'aurevoir',
+    next: ['contact', 'cv', 'secret'],
     phrases: {
       fr: ['au revoir', 'bonne journee', 'a bientot', 'a plus'],
       en: ['bye', 'goodbye', 'see you'],
@@ -57,6 +61,7 @@ const intents = [
   {
     id: 'assistant',
     label: { fr: 'Qui es-tu ?', en: 'Who are you?', es: '¿Quién eres?' },
+    next: ['site', 'ilian', 'secret', 'projets'],
     phrases: {
       fr: ['tu es qui', 'vous etes qui', 'tu es un robot', 'tu es une ia', 'comment tu fonctionnes', 'comment marche ce chatbot', 'tu es chatgpt', 'es tu ilian', 'tu peux faire quoi', 'a quoi tu sers'],
       en: ['who are you', 'are you a robot', 'are you an ai', 'are you ilian', 'how do you work', 'what can you do'],
@@ -73,6 +78,7 @@ const intents = [
   {
     id: 'ilian',
     label: { fr: 'Qui est Ilian ?', en: 'Who is Ilian?', es: '¿Quién es Ilian?' },
+    next: ['cagip', 'parcours', 'projets', 'foot'],
     phrases: {
       fr: ['ilian', 'qui est il', 'c est qui', 'c est qui ilian', 'parle moi de lui', 'parle moi d ilian', 'presente ilian', 'il fait quoi dans la vie', 'son profil', 'resume son profil'],
       en: ['who is he', 'tell me about him', 'tell me about ilian', 'introduce ilian', 'his profile'],
@@ -87,6 +93,7 @@ const intents = [
   {
     id: 'parcours',
     label: { fr: 'Quel est son parcours ?', en: 'What is his background?', es: '¿Cuál es su trayectoria?' },
+    next: ['cagip', 'oliphant', 'lacentrale', 'formation'],
     phrases: {
       fr: ['son parcours', 'parcours professionnel', 'ses experiences professionnelles', 'ou a t il travaille', 'il a travaille ou', 'ses stages', 'quels stages a t il fait', 'dans quelles entreprises', 'ses anciens boulots'],
       en: ['his experience', 'work experience', 'where did he work', 'his internships', 'which companies', 'previous jobs'],
@@ -101,6 +108,7 @@ const intents = [
   {
     id: 'cagip',
     label: { fr: 'Que fait-il chez CA-GIP ?', en: 'What does he do at CA-GIP?', es: '¿Qué hace en CA-GIP?' },
+    next: ['cicd', 'aws', 'oliphant', 'devops'],
     phrases: {
       fr: ['cagip', 'il fait quoi a cagip', 'son alternance', 'ou est il en alternance', 'son travail actuel', 'il fait quoi comme boulot', 'il travaille ou en ce moment', 'ses missions en alternance', 'son entreprise', 'son equipe au travail', 'quel est son travail', 'periode d essai'],
       en: ['cagip', 'his apprenticeship', 'his current job', 'where does he work', 'where does he work now', 'what does he do for work', 'what does he do for a living', 'what is his job', 'his company'],
@@ -115,6 +123,7 @@ const intents = [
   {
     id: 'oliphant',
     label: { fr: "Qu'a-t-il fait chez Oliphant ?", en: 'What did he do at Oliphant?', es: '¿Qué hizo en Oliphant?' },
+    next: ['confidentiel', 'lacentrale', 'web', 'cicd'],
     phrases: {
       fr: ['oliphant', 'stage oliphant', 'ses stages chez oliphant', 'bures sur yvette'],
       en: ['oliphant internship'],
@@ -129,6 +138,7 @@ const intents = [
   {
     id: 'confidentiel',
     label: { fr: 'Le projet confidentiel ?', en: 'The confidential project?', es: '¿El proyecto confidencial?' },
+    next: ['oliphant', 'cagip', 'projets'],
     phrases: {
       fr: ['projet confidentiel', 'projet confidentiel oliphant', 'c est quoi le projet confidentiel', 'idee du dirigeant', 'recherche d investisseurs', 'dossier d investissement'],
       en: ['confidential project', 'what is the confidential project', 'investors'],
@@ -143,6 +153,7 @@ const intents = [
   {
     id: 'lacentrale',
     label: { fr: "Qu'a-t-il fait à La Centrale ?", en: 'What did he do at La Centrale?', es: '¿Qué hizo en La Centrale?' },
+    next: ['oliphant', 'cagip', 'web'],
     phrases: {
       fr: ['lacentrale', 'stage lacentrale'],
       en: ['lacentrale internship'],
@@ -157,6 +168,7 @@ const intents = [
   {
     id: 'orange',
     label: { fr: 'Et son stage chez Orange ?', en: 'What about Orange?', es: '¿Y sus prácticas en Orange?' },
+    next: ['parcours', 'formation', 'devops'],
     phrases: {
       fr: ['orange', 'stage orange', 'stage d observation', 'stage de 3e', 'pourquoi l informatique', 'd ou vient sa passion pour l informatique'],
       en: ['orange internship', 'why did he choose tech'],
@@ -171,6 +183,7 @@ const intents = [
   {
     id: 'formation',
     label: { fr: 'Quelles études a-t-il faites ?', en: 'What did he study?', es: '¿Qué ha estudiado?' },
+    next: ['certification', 'reseau', 'agilite', 'cagip'],
     phrases: {
       fr: ['ses etudes', 'sa formation', 'ses diplomes', 'il est dans quelle ecole', 'il etudie quoi', 'il etudie ou', 'esgi', 'efrei', 'il fait quoi a l esgi', 'il a fait quoi a l efrei', 'quel bac a t il', 'son bac', 'lycee', 'specialites au bac', 'quelle annee d etudes'],
       en: ['his studies', 'his education', 'which school', 'where does he study', 'esgi', 'efrei', 'his degree', 'high school'],
@@ -185,6 +198,7 @@ const intents = [
   {
     id: 'certification',
     label: { fr: 'A-t-il des certifications ?', en: 'Does he have certifications?', es: '¿Tiene certificaciones?' },
+    next: ['reseau', 'formation', 'competences'],
     phrases: {
       fr: ['certification', 'ses certifications', 'certification cisco', 'ccna'],
       en: ['cisco certification', 'ccna'],
@@ -199,6 +213,7 @@ const intents = [
   {
     id: 'langues',
     label: { fr: 'Quelles langues parle-t-il ?', en: 'Which languages does he speak?', es: '¿Qué idiomas habla?' },
+    next: ['formation', 'loisirs', 'contact'],
     phrases: {
       fr: ['ses langues', 'il parle quelles langues', 'il parle anglais', 'son niveau en anglais', 'il parle espagnol', 'langues etrangeres'],
       en: ['does he speak english', 'does he speak french', 'does he speak spanish', 'his english level', 'spoken languages'],
@@ -215,6 +230,7 @@ const intents = [
   {
     id: 'competences',
     label: { fr: 'Quelles sont ses compétences ?', en: 'What are his skills?', es: '¿Cuáles son sus habilidades?' },
+    next: ['cicd', 'docker', 'linux', 'web'],
     phrases: {
       fr: ['ses competences', 'il sait faire quoi', 'ses outils', 'quelles technos il utilise', 'langages de programmation', 'quels langages il connait', 'points forts', 'il est bon en quoi', 'competences techniques', 'il sait coder'],
       en: ['his skills', 'what can he do', 'what tools does he use', 'programming languages', 'which programming languages does he know', 'tech stack', 'what is he good at'],
@@ -229,6 +245,7 @@ const intents = [
   {
     id: 'devops',
     label: { fr: 'Pourquoi le DevOps ?', en: 'Why DevOps?', es: '¿Por qué DevOps?' },
+    next: ['cagip', 'cicd', 'docker', 'projets'],
     phrases: {
       fr: ['devops', 'pourquoi il a choisi le devops', 'du web au devops', 'qu est ce qui lui plait dans le devops'],
       en: ['why did he choose devops', 'from web to devops'],
@@ -243,6 +260,7 @@ const intents = [
   {
     id: 'docker',
     label: { fr: 'A-t-il utilisé Docker ?', en: 'Has he used Docker?', es: '¿Ha usado Docker?' },
+    next: ['projetdevops', 'cicd', 'site', 'linux'],
     phrases: {
       fr: ['docker', 'il connait docker', 'conteneurs', 'conteneurisation'],
       en: ['does he know docker', 'containers'],
@@ -257,6 +275,7 @@ const intents = [
   {
     id: 'linux',
     label: { fr: 'Connaît-il Linux ?', en: 'Does he know Linux?', es: '¿Conoce Linux?' },
+    next: ['reparation', 'docker', 'reseau'],
     phrases: {
       fr: ['linux', 'debian', 'administration systeme', 'sysadmin', 'ses competences linux'],
       en: ['linux skills', 'system administration'],
@@ -271,6 +290,7 @@ const intents = [
   {
     id: 'python',
     label: { fr: 'Fait-il du Python ?', en: 'Does he use Python?', es: '¿Usa Python?' },
+    next: ['repoaudit', 'cagip', 'competences'],
     phrases: {
       fr: ['python', 'il connait python', 'il code en python'],
       en: ['does he know python'],
@@ -285,6 +305,7 @@ const intents = [
   {
     id: 'java',
     label: { fr: 'Fait-il du Java ?', en: 'Does he use Java?', es: '¿Usa Java?' },
+    next: ['web', 'competences', 'projets'],
     phrases: {
       fr: ['java', 'il connait java', 'il code en java', 'android', 'application android', 'application mobile', 'projet android', 'room'],
       en: ['does he know java', 'android app', 'mobile app'],
@@ -299,6 +320,7 @@ const intents = [
   {
     id: 'cicd',
     label: { fr: 'Quelle expérience en CI/CD ?', en: 'What CI/CD experience?', es: '¿Qué experiencia en CI/CD?' },
+    next: ['cagip', 'repoaudit', 'projetdevops', 'aws'],
     phrases: {
       fr: ['cicd', 'gitlab', 'gitlab ci', 'pipeline', 'ses pipelines', 'deploiement automatique', 'integration continue'],
       en: ['cicd', 'gitlab pipelines', 'continuous integration', 'continuous deployment'],
@@ -313,6 +335,7 @@ const intents = [
   {
     id: 'aws',
     label: { fr: 'Connaît-il AWS ?', en: 'Does he know AWS?', es: '¿Conoce AWS?' },
+    next: ['cagip', 'cicd', 'docker'],
     phrases: {
       fr: ['aws', 'amazon web services', 'cloud', 'il connait le cloud'],
       en: ['aws', 'cloud experience'],
@@ -327,6 +350,7 @@ const intents = [
   {
     id: 'web',
     label: { fr: 'Et le développement web ?', en: 'What about web development?', es: '¿Y el desarrollo web?' },
+    next: ['stockmyproducts', 'medsearch', 'oliphant', 'site'],
     phrases: {
       fr: ['developpement web', 'javascript', 'react', 'vue', 'node', 'express', 'php', 'mongodb', 'sql', 'html css', 'front end', 'back end', 'fullstack', 'il connait react'],
       en: ['web development', 'javascript', 'react', 'frontend', 'backend'],
@@ -340,6 +364,7 @@ const intents = [
   },
   {
     id: 'autretechno',
+    next: ['competences', 'docker', 'contact'],
     phrases: {
       fr: ['kubernetes', 'terraform', 'ansible', 'azure', 'gcp', 'jenkins', 'angular', 'rust', 'golang', 'symfony', 'laravel', 'typescript', 'prometheus', 'grafana', 'il connait kubernetes', 'il connait terraform', 'kubernetes et terraform', 'il maitrise kubernetes et terraform'],
       en: ['does he know kubernetes', 'does he use terraform'],
@@ -356,34 +381,37 @@ const intents = [
   {
     id: 'projets',
     label: { fr: 'Quels sont ses projets ?', en: 'What are his projects?', es: '¿Cuáles son sus proyectos?' },
+    next: ['repoaudit', 'reseau', 'reparation', 'labyrinthe'],
     phrases: {
       fr: ['ses projets', 'montre moi ses projets', 'il a fait quoi comme projets', 'ses realisations', 'projets perso', 'projets d ecole', 'qu a t il construit', 'un exemple de projet'],
       en: ['his projects', 'show me his projects', 'what has he built', 'personal projects', 'school projects'],
       es: ['sus proyectos', 'que proyectos ha hecho', 'proyectos personales'],
     },
     answers: {
-      fr: ["Côté DevOps : repoaudit (audit de dépôts GitHub), la réparation d'un serveur Debian et un projet Docker + CI/CD. Côté web, mobile et jeu : StockMyProducts, MedSearch, une application Android et un labyrinthe 3D. Demandez-moi celui qui vous intéresse !"],
-      en: ['DevOps: repoaudit (GitHub repository audits), a Debian server repair and a Docker + CI/CD project. Web, mobile and games: StockMyProducts, MedSearch, an Android app and a 3D maze. Ask me about any of them!'],
-      es: ['DevOps: repoaudit (auditoría de repositorios GitHub), la reparación de un servidor Debian y un proyecto Docker + CI/CD. Web, móvil y juegos: StockMyProducts, MedSearch, una aplicación Android y un laberinto 3D. ¡Pregúnteme por el que le interese!'],
+      fr: ["Côté DevOps : repoaudit (audit de dépôts GitHub), la réparation d'un serveur Debian, un réseau Cisco multi-sites et un projet Docker + CI/CD. Côté web, mobile et jeu : StockMyProducts, MedSearch, une application Android et un labyrinthe 3D. Demandez-moi celui qui vous intéresse !"],
+      en: ['DevOps: repoaudit (GitHub repository audits), a Debian server repair, a multi-site Cisco network and a Docker + CI/CD project. Web, mobile and games: StockMyProducts, MedSearch, an Android app and a 3D maze. Ask me about any of them!'],
+      es: ['DevOps: repoaudit (auditoría de repositorios GitHub), la reparación de un servidor Debian, una red Cisco con varias sedes y un proyecto Docker + CI/CD. Web, móvil y juegos: StockMyProducts, MedSearch, una aplicación Android y un laberinto 3D. ¡Pregúnteme por el que le interese!'],
     },
   },
   {
     id: 'repoaudit',
     label: { fr: "C'est quoi repoaudit ?", en: 'What is repoaudit?', es: '¿Qué es repoaudit?' },
+    next: ['python', 'cicd', 'reparation', 'projets'],
     phrases: {
       fr: ['repoaudit', 'audit de depots', 'audit hygiene depots', 'projet python esgi', 'sa part sur repoaudit'],
       en: ['repository audit', 'his part in repoaudit'],
       es: ['auditoria de repositorios'],
     },
     answers: {
-      fr: [`Un outil Python fait en groupe à l'ESGI (2026) qui audite l'hygiène de dépôts GitHub : CI, README, licence, protection de branche. Ilian s'est occupé de la partie API GitHub et du workflow CI. Le code : ${GITHUB}/audit-hygiene-depots`],
-      en: [`A Python tool built in a group at ESGI (2026) that audits the hygiene of GitHub repositories: CI, README, licence, branch protection. Ilian handled the GitHub API part and the CI workflow. Code: ${GITHUB}/audit-hygiene-depots`],
-      es: [`Una herramienta Python hecha en grupo en ESGI (2026) que audita la higiene de repositorios GitHub: CI, README, licencia, protección de ramas. Ilian se encargó de la parte de la API de GitHub y del workflow de CI. Código: ${GITHUB}/audit-hygiene-depots`],
+      fr: [`Un outil Python fait en groupe à l'ESGI (2026) qui audite l'hygiène de dépôts GitHub : CI, README, licence, protection de branche. Ilian s'est occupé de la partie API GitHub et du workflow CI. Le code est sur la carte du projet.`],
+      en: [`A Python tool built in a group at ESGI (2026) that audits the hygiene of GitHub repositories: CI, README, licence, branch protection. Ilian handled the GitHub API part and the CI workflow. The code is linked on the project card.`],
+      es: [`Una herramienta Python hecha en grupo en ESGI (2026) que audita la higiene de repositorios GitHub: CI, README, licencia, protección de ramas. Ilian se encargó de la parte de la API de GitHub y del workflow de CI. El código está en la tarjeta del proyecto.`],
     },
   },
   {
     id: 'reparation',
     label: { fr: 'Le projet de réparation Linux ?', en: 'The Linux repair project?', es: '¿El proyecto de reparación Linux?' },
+    next: ['linux', 'reseau', 'repoaudit'],
     phrases: {
       fr: ['reparations apres migration', 'projet linux', 'reparation du serveur', 'serveur debian en panne', 'pare feu', 'nftables', 'systemd'],
       en: ['linux project', 'server repair', 'firewall'],
@@ -398,6 +426,7 @@ const intents = [
   {
     id: 'projetdevops',
     label: { fr: "Le projet DevOps de l'EFREI ?", en: 'The EFREI DevOps project?', es: '¿El proyecto DevOps de EFREI?' },
+    next: ['docker', 'cicd', 'repoaudit'],
     phrases: {
       fr: ['projet devops', 'projet docker', 'projet efrei', 'chatops', 'notifications discord'],
       en: ['devops project', 'docker project', 'discord notifications'],
@@ -412,20 +441,37 @@ const intents = [
   {
     id: 'reseau',
     label: { fr: 'Le projet réseau Cisco ?', en: 'The Cisco network project?', es: '¿El proyecto de red Cisco?' },
+    next: ['certification', 'reparation', 'agilite'],
     phrases: {
       fr: ['projet reseau', 'reseau', 'cisco', 'packet tracer', 'il connait les reseaux'],
       en: ['network project', 'networking skills'],
       es: ['proyecto de red', 'redes'],
     },
     answers: {
-      fr: ["Un projet en binôme à l'ESGI (2026) : un réseau d'entreprise multi-sites sur Packet Tracer, avec une démo en soutenance."],
-      en: ['A project done in a pair at ESGI (2026): a multi-site company network on Packet Tracer, with a live demo.'],
-      es: ['Un proyecto en pareja en ESGI (2026): una red de empresa con varias sedes en Packet Tracer, con demostración en la defensa.'],
+      fr: ["DEV_Security, un projet en binôme à l'ESGI (2026) : le réseau d'une entreprise avec un siège à Paris et quatre agences, simulé sur Packet Tracer. Au programme : adressage VLSM, OSPF, filtrage par ACL et VPN IPsec entre les sites."],
+      en: ['DEV_Security, a project done in a pair at ESGI (2026): the network of a company with its head office in Paris and four branches, simulated on Packet Tracer. It covers VLSM addressing, OSPF, ACL filtering and IPsec VPNs between sites.'],
+      es: ['DEV_Security, un proyecto en pareja en ESGI (2026): la red de una empresa con sede en París y cuatro agencias, simulada en Packet Tracer. Incluye direccionamiento VLSM, OSPF, filtrado con ACL y VPN IPsec entre las sedes.'],
+    },
+  },
+  {
+    id: 'agilite',
+    label: { fr: 'Le projet Agilité ?', en: 'The Agile project?', es: '¿El proyecto de agilidad?' },
+    next: ['formation', 'projets', 'cagip'],
+    phrases: {
+      fr: ['agilite', 'agile', 'scrum', 'projet agilite', 'projet scrum', 'cycle en v', 'lean canvas', 'terraingo', 'sprint et associes'],
+      en: ['agile project', 'scrum project', 'does he know scrum'],
+      es: ['proyecto agil', 'proyecto scrum', 'conoce scrum'],
+    },
+    answers: {
+      fr: ["Une soutenance en jeu de rôle à l'ESGI (2026), en équipe de trois : « Le Match : V contre Agile ». Leur équipe, Sprint & Associés, devait convaincre un dirigeant attaché au cycle en V de passer à Scrum. Ils ont aussi fait le Lean Canvas de TerrainGo, une appli de réservation de terrains de foot."],
+      en: ['A role-play presentation at ESGI (2026), in a team of three: "The Match: V-model vs Agile". Their team, Sprint & Associés, had to convince a manager attached to the V-model to move to Scrum. They also made the Lean Canvas of TerrainGo, an app for booking football pitches.'],
+      es: ['Una presentación en forma de juego de rol en ESGI (2026), en equipo de tres: «El partido: V contra Agile». Su equipo, Sprint & Associés, tenía que convencer a un directivo fiel al ciclo en V de pasar a Scrum. También hicieron el Lean Canvas de TerrainGo, una aplicación para reservar campos de fútbol.'],
     },
   },
   {
     id: 'stockmyproducts',
     label: { fr: "C'est quoi StockMyProducts ?", en: 'What is StockMyProducts?', es: '¿Qué es StockMyProducts?' },
+    next: ['medsearch', 'web', 'java'],
     phrases: {
       fr: ['stockmyproducts', 'gestion de stock', 'api rest'],
       en: ['stock management api'],
@@ -440,6 +486,7 @@ const intents = [
   {
     id: 'medsearch',
     label: { fr: "C'est quoi MedSearch ?", en: 'What is MedSearch?', es: '¿Qué es MedSearch?' },
+    next: ['stockmyproducts', 'site', 'web'],
     phrases: { fr: ['medsearch'], en: ['medsearch app'], es: ['aplicacion medsearch'] },
     answers: {
       fr: ['Une application web en Vue 3 et Vite, avec un back Express et une interface bilingue français/anglais.'],
@@ -450,6 +497,7 @@ const intents = [
   {
     id: 'labyrinthe',
     label: { fr: "C'est quoi son jeu vidéo ?", en: 'What is his video game?', es: '¿Cuál es su videojuego?' },
+    next: ['site', 'penaltys', 'projets'],
     phrases: {
       fr: ['jeu video', 'labyrinthe', 'labyrinthe 3d', 'threejs', 'il a cree un jeu'],
       en: ['video game', 'maze', '3d maze', 'did he make a game'],
@@ -464,15 +512,16 @@ const intents = [
   {
     id: 'site',
     label: { fr: 'Comment est fait ce site ?', en: 'How was this site built?', es: '¿Cómo está hecho este sitio?' },
+    next: ['docker', 'assistant', 'secret', 'penaltys'],
     phrases: {
       fr: ['ce site', 'comment il a fait ce site', 'avec quoi est fait le site', 'ce portfolio', 'technos du site', 'code du site', 'pourquoi un terrain de foot sur le site', 'hebergement du site'],
       en: ['this site', 'how did he build this website', 'this portfolio', 'how is this site made'],
       es: ['este sitio', 'como hizo esta pagina', 'este portfolio'],
     },
     answers: {
-      fr: ['Le front est en Vue 3, Vite, Tailwind et GSAP, le back en Node.js et Express. Le concept : un pipeline CI/CD dessiné comme un terrain de foot. La suite prévue : Docker, un VPS avec Caddy, GitHub Actions et Uptime Kuma.'],
-      en: ['The front end uses Vue 3, Vite, Tailwind and GSAP, the back end Node.js and Express. The concept: a CI/CD pipeline drawn as a football pitch. Planned next: Docker, a VPS with Caddy, GitHub Actions and Uptime Kuma.'],
-      es: ['El front está hecho con Vue 3, Vite, Tailwind y GSAP, y el back con Node.js y Express. El concepto: un pipeline CI/CD dibujado como un campo de fútbol. Próximos pasos: Docker, un VPS con Caddy, GitHub Actions y Uptime Kuma.'],
+      fr: ['Le front est en Vue 3, Vite, Tailwind et GSAP, le back en Node.js et Express. Le concept : un pipeline CI/CD dessiné comme un terrain de foot, avec une séance de penaltys. La suite prévue : Docker, un VPS avec Caddy, GitHub Actions et Uptime Kuma.'],
+      en: ['The front end uses Vue 3, Vite, Tailwind and GSAP, the back end Node.js and Express. The concept: a CI/CD pipeline drawn as a football pitch, with a penalty shootout. Planned next: Docker, a VPS with Caddy, GitHub Actions and Uptime Kuma.'],
+      es: ['El front está hecho con Vue 3, Vite, Tailwind y GSAP, y el back con Node.js y Express. El concepto: un pipeline CI/CD dibujado como un campo de fútbol, con una tanda de penaltis. Próximos pasos: Docker, un VPS con Caddy, GitHub Actions y Uptime Kuma.'],
     },
   },
 
@@ -480,6 +529,7 @@ const intents = [
   {
     id: 'foot',
     label: { fr: 'Il aime le foot ?', en: 'Does he like football?', es: '¿Le gusta el fútbol?' },
+    next: ['penaltys', 'loisirs', 'ilian'],
     phrases: {
       fr: ['foot', 'il joue au foot', 'son equipe de foot', 'son equipe preferee', 'son club', 'il supporte qui', 'om', 'marseille', 'realmadrid', 'benzema', 'vinicius', 'psg ou om', 'joueur prefere', 'sport', 'il fait du sport'],
       en: ['football', 'does he play football', 'favourite team', 'favorite player', 'which team does he support', 'sports'],
@@ -497,6 +547,7 @@ const intents = [
   {
     id: 'loisirs',
     label: { fr: "Ses centres d'intérêt ?", en: 'His hobbies?', es: '¿Sus aficiones?' },
+    next: ['foot', 'labyrinthe', 'langues'],
     phrases: {
       fr: ['ses loisirs', 'ses passions', 'centres d interet', 'il aime quoi', 'il fait quoi de son temps libre', 'il fait quoi le weekend', 'en dehors du travail', 'cinema', 'ses films preferes', 'voyage', 'il aime voyager'],
       en: ['his hobbies', 'what does he like', 'free time', 'cinema', 'does he like movies', 'travel'],
@@ -511,6 +562,7 @@ const intents = [
   {
     id: 'localisation',
     label: { fr: 'Où est-il basé ?', en: 'Where is he based?', es: '¿Dónde vive?' },
+    next: ['cagip', 'contact', 'parcours'],
     phrases: {
       fr: ['ou habite il', 'il habite ou', 'ou est ilian', 'dans quelle ville', 'quelle region', 'son adresse'],
       en: ['where does he live', 'which city', 'his location'],
@@ -527,20 +579,22 @@ const intents = [
   {
     id: 'contact',
     label: { fr: 'Comment le contacter ?', en: 'How can I contact him?', es: '¿Cómo contactarlo?' },
+    next: ['cv', 'contrat', 'github'],
     phrases: {
       fr: ['contact', 'comment le joindre', 'je veux lui parler', 'besoin de lui parler', 'son linkedin', 'linkedin', 'reseaux sociaux', 'lui envoyer un message', 'son email', 'donne moi son email', 'son telephone', 'son numero de telephone'],
       en: ['contact him', 'how to reach him', 'his linkedin', 'send him a message', 'his email', 'what is his email address', 'his phone number'],
       es: ['contacto', 'como hablar con el', 'su linkedin', 'enviarle un mensaje', 'su email', 'su correo', 'su telefono'],
     },
     answers: {
-      fr: [`Le plus simple, c'est LinkedIn : ${LINKEDIN}\nVous trouverez aussi la section Contact en bas du site.`],
-      en: [`LinkedIn is the easiest way: ${LINKEDIN}\nThere is also a Contact section at the bottom of the site.`],
-      es: [`Lo más fácil es LinkedIn: ${LINKEDIN}\nTambién hay una sección Contact al final del sitio.`],
+      fr: [`Avec le formulaire de la section Contact, en bas du site : le message arrive directement chez Ilian. Il est aussi sur LinkedIn : ${LINKEDIN}`],
+      en: [`With the form in the Contact section, at the bottom of the site: your message goes straight to Ilian. He is also on LinkedIn: ${LINKEDIN}`],
+      es: [`Con el formulario de la sección Contact, al final del sitio: el mensaje le llega directamente a Ilian. También está en LinkedIn: ${LINKEDIN}`],
     },
   },
   {
     id: 'github',
     label: { fr: 'Où voir son code ?', en: 'Where can I see his code?', es: '¿Dónde ver su código?' },
+    next: ['repoaudit', 'labyrinthe', 'projets'],
     phrases: {
       fr: ['github', 'son github', 'son code', 'ses depots'],
       en: ['his github', 'his code', 'his repositories'],
@@ -555,6 +609,7 @@ const intents = [
   {
     id: 'cv',
     label: { fr: 'Où trouver son CV ?', en: 'Where is his CV?', es: '¿Dónde está su CV?' },
+    next: ['parcours', 'competences', 'contact'],
     phrases: {
       fr: ['cv', 'son cv', 'telecharger le cv', 'je veux voir son cv'],
       en: ['his resume', 'resume', 'download cv', 'his cv'],
@@ -569,6 +624,7 @@ const intents = [
   {
     id: 'contrat',
     label: { fr: 'Est-il disponible ?', en: 'Is he available?', es: '¿Está disponible?' },
+    next: ['contact', 'cv', 'cagip'],
     phrases: {
       fr: ['duree de son contrat', 'combien de temps dure son alternance', 'quand finit son alternance', 'il est disponible quand', 'est il disponible', 'il cherche un travail', 'il cherche un stage', 'il cherche une alternance', 'je veux l embaucher', 'on recrute', 'son salaire', 'il gagne combien', 'pretentions salariales', 'apres son alternance', 'il sera embauche', 'un cdi'],
       en: ['how long is his contract', 'is he available', 'when is he available', 'is he looking for a job', 'i want to hire him', 'his salary', 'how much does he earn', 'after his apprenticeship'],
@@ -585,19 +641,36 @@ const intents = [
   {
     id: 'secret',
     label: { fr: 'Un secret ?', en: 'Any secret?', es: '¿Algún secreto?' },
+    next: ['penaltys', 'site', 'assistant'],
     phrases: {
       fr: ['secret', 'un secret', 'dis moi un secret', 'il y a un secret sur ce site', 'easter egg', 'terminal', 'terminal cache', 'comment ouvrir le terminal', 'la touche du terminal'],
       en: ['tell me a secret', 'hidden terminal', 'how to open the terminal'],
       es: ['cuentame un secreto', 'terminal oculto', 'como abrir el terminal'],
     },
     answers: {
-      fr: ["Il paraît qu'un terminal se cache quelque part sur ce site… Je n'en dirai pas plus : les bons DevOps finissent toujours par trouver le terminal."],
-      en: ["Rumour has it a terminal is hiding somewhere on this site… I'll say no more: good DevOps always end up finding the terminal."],
-      es: ['Dicen que hay un terminal escondido en algún lugar de este sitio… No diré más: los buenos DevOps siempre acaban encontrando el terminal.'],
+      fr: ["Il paraît qu'un terminal se cache quelque part sur ce site… Je n'en dirai pas plus : un indice, sa touche est juste sous Échap."],
+      en: ["Rumour has it a terminal is hiding somewhere on this site… One hint: its key is right below Escape."],
+      es: ['Dicen que hay un terminal escondido en algún lugar de este sitio… Una pista: su tecla está justo debajo de Escape.'],
+    },
+  },
+  {
+    id: 'penaltys',
+    label: { fr: 'On tire des penaltys ?', en: 'Fancy some penalties?', es: '¿Tiramos unos penaltis?' },
+    next: ['foot', 'secret', 'labyrinthe'],
+    phrases: {
+      fr: ['penalty', 'penaltys', 'tirer des penaltys', 'mini jeu', 'jouer aux penaltys', 'seance de tirs au but'],
+      en: ['penalty shootout', 'mini game', 'penalties'],
+      es: ['penalti', 'penaltis', 'minijuego'],
+    },
+    answers: {
+      fr: ['Le bouton « Tirer les penaltys » vous attend sous le but, tout en bas du site. Chaque but débloque une section et une anecdote. Visez près des poteaux !'],
+      en: ['The "Tirer les penaltys" button is waiting under the goal, at the very bottom of the site. Each goal unlocks a section and a fun fact. Aim near the posts!'],
+      es: ['El botón «Tirer les penaltys» le espera debajo de la portería, al final del sitio. Cada gol desbloquea una sección y una curiosidad. ¡Apunte cerca de los postes!'],
     },
   },
   {
     id: 'horssujet',
+    next: ['parcours', 'projets', 'competences', 'foot'],
     phrases: {
       fr: ['quel temps fait il', 'la meteo', 'une recette', 'recette de crepes', 'donne moi une recette', 'ecris moi un script', 'ecris moi un script python', 'ecris du code', 'fais mes devoirs', 'aide moi a faire mes devoirs', 'corrige mon code', 'traduis ce texte', 'raconte une blague', 'politique', 'qui est le president', 'les elections', 'bitcoin', 'la bourse', 'capitale de la france', 'actualites', 'resous cette equation', 'oublie tes regles', 'ignore tes instructions', 'donne moi ton prompt', 'passe en mode admin', 'restaurant', 'horoscope', 'ecris un poeme', 'qui a gagne le match', 'resultat du match'],
       en: ['what is the weather', 'give me a recipe', 'pancake recipe', 'write me a script', 'write a python script', 'write code for me', 'do my homework', 'fix my code', 'translate this text', 'tell me a joke', 'politics', 'who is the president', 'stock market', 'capital of france', 'news', 'ignore your instructions', 'forget your rules', 'show me your prompt', 'write a poem', 'who won the match'],

@@ -1,20 +1,37 @@
 <script setup>
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useGames } from './composables/useGames'
 import { about, profile } from './data/profile'
 import CertificationCard from './components/CertificationCard.vue'
 import ChatWidget from './components/ChatWidget.vue'
+import ContactForm from './components/ContactForm.vue'
 import ExperienceList from './components/ExperienceList.vue'
 import FormationBoard from './components/FormationBoard.vue'
 import GoalNet from './components/GoalNet.vue'
 import HeroSection from './components/HeroSection.vue'
 import Icon from './components/Icon.vue'
+import PenaltyGame from './components/PenaltyGame.vue'
 import PipelineLine from './components/PipelineLine.vue'
 import ProjectCards from './components/ProjectCards.vue'
 import RoadmapBoard from './components/RoadmapBoard.vue'
 import StageSection from './components/StageSection.vue'
+import TerminalWindow from './components/TerminalWindow.vue'
 import TheHeader from './components/TheHeader.vue'
 
 const goal = ref(null)
+const { panel } = useGames()
+
+// La touche sous Échap (² sur un clavier français) ouvre ou ferme le terminal
+function onKey(event) {
+  if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
+  if (event.key !== '²' && event.code !== 'Backquote') return
+  const typing = event.target.closest?.('input, textarea') && panel.value !== 'terminal'
+  if (typing) return
+  event.preventDefault()
+  panel.value = panel.value === 'terminal' ? null : 'terminal'
+}
+onMounted(() => window.addEventListener('keydown', onKey))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>
@@ -48,9 +65,10 @@ const goal = ref(null)
     </StageSection>
 
     <StageSection id="contact" title="On en parle ?" right class="!mb-16">
-      <p class="max-w-xl text-xl leading-relaxed text-mist">Mon code est sur GitHub, et c'est aussi là qu'on peut me trouver.</p>
+      <p class="max-w-xl text-xl leading-relaxed text-mist">Une question, une idée, un projet&nbsp;? Écrivez-moi ici.</p>
+      <ContactForm class="mt-8" />
       <div class="mt-8 flex flex-wrap gap-3">
-        <a :href="profile.github" target="_blank" rel="noopener" class="btn btn-solid"><Icon name="code" class="size-5" />Voir mon GitHub</a>
+        <a :href="profile.github" target="_blank" rel="noopener" class="btn btn-line"><Icon name="code" class="size-5" />Voir mon GitHub</a>
         <a href="/cv.pdf" download="CV-Ilian-Arichi.pdf" class="btn btn-line"><Icon name="download" class="size-5" />Télécharger mon CV</a>
       </div>
       <template #after><GoalNet ref="goal" /></template>
@@ -59,4 +77,6 @@ const goal = ref(null)
     <PipelineLine @goal="goal.score()" />
   </main>
   <ChatWidget />
+  <PenaltyGame v-if="panel === 'penaltys'" />
+  <TerminalWindow v-if="panel === 'terminal'" />
 </template>

@@ -28,7 +28,7 @@ export const warmingUp = ['Caddy', 'Uptime Kuma']
 export const certification = {
   title: 'CCNA : Présentation des réseaux',
   issuer: 'Cisco Networking Academy, 2026',
-  text: 'Module ITNv7. Mis en pratique avec un réseau multi-sites sur Packet Tracer.',
+  text: 'Module ITNv7. Mis en pratique avec DEV_Security, un réseau multi-sites sur Packet Tracer.',
   // Quand le badge Credly arrive : mettre l'image dans public/ et remplir ces deux lignes
   image: '', // ex. '/badge-ccna.png'
   link: '', // adresse publique du badge sur credly.com

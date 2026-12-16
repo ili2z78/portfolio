@@ -54,7 +54,7 @@ onBeforeUnmount(() => ctx?.revert())
         <p data-intro class="mt-4 leading-relaxed text-mist">{{ profile.intro }}</p>
         <div data-intro class="mt-7 flex flex-wrap gap-3">
           <a href="#profil" class="btn btn-solid">Lancer le pipeline</a>
-          <a :href="profile.github" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
+          <a href="#contact" class="btn btn-line">Me contacter</a>
         </div>
       </div>
 

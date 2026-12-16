@@ -28,6 +28,15 @@ test('chaque formulation et chaque bouton retrouvent leur sujet', () => {
   }
 })
 
+test('chaque réponse propose au moins 3 questions liées, jamais la même', () => {
+  const ids = new Set(intents.map(({ id }) => id))
+  for (const { id, next } of intents) {
+    assert.ok(next.length >= 3 && new Set(next).size === next.length, id)
+    assert.ok(next.every((other) => ids.has(other) && other !== id), id)
+  }
+  assert.equal(respond('docker').suggestions.length, 4)
+})
+
 const withTypos = {
   'il fé koi a cagip': 'cagip',
   'ces projet': 'projets',

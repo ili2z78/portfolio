@@ -1,6 +1,6 @@
 // Les projets. Ajouter une image ou une vidéo dans public/projets/ puis la citer ici.
 //   video + image  grande carte avec vidéo (image = aperçu avant lecture)
-//   terminal       grande carte avec la sortie d'un programme
+//   views          grande carte avec des onglets (voir components/ProjectScreen.vue)
 //   icon           petite carte avec une icône (voir components/Icon.vue)
 export const projects = [
   {
@@ -20,26 +20,137 @@ export const projects = [
     context: 'ESGI, en groupe, 2026',
     text: "Un outil qui repère les dépôts GitHub sans CI, sans README, sans licence ou mal protégés. Ma part : la partie API GitHub et le workflow CI.",
     tech: ['Python', 'API GitHub', 'GitHub Actions', 'pytest'],
-    terminal: [
-      '$ python repoaudit.py github acme-demo-ilian',
-      '5 dépôts : 5 audités, 0 exclus, 0 en erreur, 4 non conformes',
-      '',
-      '  repo-conforme (main) : conforme',
-      '  repo-sans-readme (main) : no_readme',
-      '  repo-sans-licence (main) : no_license',
-      '  repo-sans-ci (main) : no_ci',
-      '  repo-non-protege (main) : unprotected_default',
-      '',
-      'Code de sortie : 1',
+    views: [
+      {
+        label: 'Audit',
+        lines: [
+          '$ python repoaudit.py github acme-demo-ilian',
+          '5 dépôts : 5 audités, 0 exclus, 0 en erreur, 4 non conformes',
+          '',
+          '  repo-conforme (main) : conforme',
+          '  repo-sans-readme (main) : no_readme',
+          '  repo-sans-licence (main) : no_license',
+          '  repo-sans-ci (main) : no_ci',
+          '  repo-non-protege (main) : unprotected_default',
+          '',
+          'Code de sortie : 1',
+        ],
+      },
+      {
+        label: 'Tests',
+        lines: [
+          '$ pytest -v',
+          'collected 22 items',
+          '',
+          'test_list_repos_suit_la_pagination_et_exclut_forks… PASSED',
+          'test_403_avec_quota_a_zero_est_un_quota_epuise PASSED',
+          'test_token_invalide_est_fatal PASSED',
+          'test_le_token_va_dans_l_en_tete_et_n_est_pas_logue PASSED',
+          'test_rejeu_des_reponses_enregistrees PASSED',
+          '',
+          '22 passed',
+        ],
+      },
+      {
+        label: 'CI verte',
+        lines: [
+          '# GitHub Actions, run 22, le 9 décembre 2026',
+          '',
+          '✓ Installation dans un venv neuf',
+          '✓ Tests pytest',
+          '✓ Paquet installable avec pip et commande repoaudit',
+          "✓ Témoin 1 : audit de l'organisation, code 1",
+          '✓ Témoin 2 : dépôt conforme seul, code 0',
+          '✓ Témoin 3 : organisation inexistante, code 2',
+          "✓ Témoin 4 : le token n'apparaît ni dans les rapports",
+          '  ni dans cache/',
+        ],
+      },
     ],
     code: 'https://github.com/ili2z78/audit-hygiene-depots',
   },
   {
+    name: 'DEV_Security',
+    context: 'ESGI, en binôme, 2026',
+    text: "Le réseau d'une entreprise fictive : un siège à Paris, quatre agences et une seule sortie vers Internet. Les échanges entre sites passent par des VPN chiffrés, et des ACL filtrent le trafic.",
+    tech: ['Cisco', 'Packet Tracer', 'OSPF', 'VPN IPsec', 'ACL'],
+    views: [
+      {
+        label: 'Topologie',
+        image: '/projets/devsecurity-topologie.webp',
+        alt: 'Topologie en étoile sur Packet Tracer : le routeur de Paris relie Rennes, Strasbourg, Nice, Marseille et le fournisseur d’accès à Internet',
+      },
+      {
+        label: 'Tests',
+        lines: [
+          '# show ip ospf neighbor, sur Paris',
+          '  les 4 agences sont en FULL',
+          '# ping de PC-Rennes-1 vers PC-Marseille-1',
+          '  ça répond',
+          '# www.devsecurity.com dans le navigateur',
+          "  la page s'affiche (DNS et Web OK)",
+          "# telnet depuis un PC d'agence",
+          '  Connection refused',
+          '# show crypto ipsec sa, sur Rennes',
+          '  les compteurs encrypt / decrypt augmentent',
+        ],
+      },
+    ],
+  },
+  {
     name: 'Réparations après migration',
-    context: 'ESGI, en groupe, 2026',
-    text: "Remise en état d'un serveur Debian. J'ai réparé deux pannes (systemd et routage IP) et écrit une partie du pare-feu.",
+    context: 'ESGI, en groupe de trois, 2026',
+    text: "Remettre en état un serveur Debian, puis écrire son pare-feu. Ma part : deux des quatre pannes (systemd et routage IP), la base du pare-feu et l'assemblage du fichier final.",
     tech: ['Linux', 'Debian', 'nftables', 'systemd'],
-    icon: 'server',
+    views: [
+      {
+        label: 'Panne',
+        lines: [
+          '$ journalctl -u intranet',
+          "ERREUR : la variable d'environnement INTRANET_PORT",
+          "n'est pas definie",
+          '',
+          '$ rm /etc/systemd/system/intranet.service.d/10-migration.conf',
+          '$ systemctl daemon-reload',
+          '$ systemctl reset-failed intranet',
+          '$ systemctl start intranet',
+          'demarrage sur le port 8080',
+        ],
+      },
+      {
+        label: 'Recette',
+        lines: [
+          '=== Recette de la partie 1 ===',
+          '',
+          "[OK] l'intranet repond « ok » sur /health",
+          "[OK] au moins 15 % d'inodes libres",
+          '[OK] charge-intranet 30 90 : aucune erreur',
+          '[OK] pc ouvre http://203.0.113.50/ (LAN vers Internet)',
+          '',
+          'RESULTAT : 18 / 18 criteres satisfaits',
+        ],
+      },
+      {
+        label: 'Pare-feu',
+        lines: [
+          '$ ./verifier-pare-feu.py --persistance',
+          '[OK] la chaine du hook input a la politique drop',
+          '[OK] le fichier est valide (nft -c -f)',
+          '[OK] Internet -> SSH du routeur : interdit',
+          '[OK] pc -> Internet en 443',
+          '[OK] adm -> SSH du routeur',
+          '',
+          'RESULTAT : 36 / 36 verifications reussies',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Le Match : V contre Agile',
+    context: 'ESGI, en groupe de trois, 2026',
+    text: "Une soutenance en jeu de rôle : notre équipe, Sprint & Associés, défend Scrum face à un dirigeant attaché au cycle en V. Avec le Lean Canvas de TerrainGo, une appli de réservation de terrains de foot.",
+    tech: ['Scrum', 'Agilité', 'Lean Canvas'],
+    icon: 'whistle',
   },
   {
     name: 'Projet DevOps',
@@ -47,13 +158,6 @@ export const projects = [
     text: 'Conteneurisation, pipelines CI/CD et notifications ChatOps envoyées sur Discord.',
     tech: ['Docker', 'CI/CD', 'ChatOps'],
     icon: 'loop',
-  },
-  {
-    name: 'Réseau multi-sites',
-    context: 'ESGI, en binôme, 2026',
-    text: "Le réseau d'une entreprise répartie sur plusieurs sites, simulé et présenté en démo.",
-    tech: ['Cisco', 'Packet Tracer'],
-    icon: 'network',
   },
   {
     name: 'StockMyProducts',
