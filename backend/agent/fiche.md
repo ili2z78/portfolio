@@ -75,7 +75,7 @@
 
 ## Ce site
 - Idée : le portfolio est un pipeline CI/CD dessiné comme un terrain de foot. Un ballon suit la ligne au scroll et finit au but.
-- Déjà en place : front Vue 3, Vite, Tailwind et GSAP ; API Node.js et Express ; cet assistant, codé à la main, sans IA externe ; un formulaire de contact ; un terminal caché (touche ²) et une séance de penaltys ; le tout dans des conteneurs Docker (front, back, Caddy).
+- Déjà en place : front Vue 3, Vite, Tailwind et GSAP ; API Node.js et Express ; cet assistant, codé à la main, sans IA externe ; un formulaire de contact ; un terminal caché (touche T ou ², ou l'icône en haut de la page) et une séance de penaltys ; le tout dans des conteneurs Docker (front, back, Caddy).
 - Prévu, pas encore fait : hébergement gratuit sur Render avec HTTPS, déploiement automatique avec GitHub Actions, monitoring avec Uptime Kuma.
 
 ## Contact

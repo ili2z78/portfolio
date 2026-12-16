@@ -16,16 +16,21 @@ import ProjectCards from './components/ProjectCards.vue'
 import RoadmapBoard from './components/RoadmapBoard.vue'
 import StageSection from './components/StageSection.vue'
 import TerminalWindow from './components/TerminalWindow.vue'
+import TheFooter from './components/TheFooter.vue'
 import TheHeader from './components/TheHeader.vue'
 
 const goal = ref(null)
 const { panel } = useGames()
 
-// La touche sous Échap (² sur un clavier français) ouvre ou ferme le terminal
+// Deux touches pour le terminal :
+//   ² (sous Échap) l'ouvre et le ferme
+//   T l'ouvre seulement : dans le terminal, c'est une lettre comme une autre
 function onKey(event) {
   if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
-  if (event.key !== '²' && event.code !== 'Backquote') return
-  const typing = event.target.closest?.('input, textarea') && panel.value !== 'terminal'
+  const square = event.key === '²' || event.code === 'Backquote'
+  const letter = event.key.toLowerCase() === 't' && !panel.value
+  if (!square && !letter) return
+  const typing = event.target.closest?.('input, textarea, select, [contenteditable]') && panel.value !== 'terminal'
   if (typing) return
   event.preventDefault()
   panel.value = panel.value === 'terminal' ? null : 'terminal'
@@ -76,6 +81,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
     <PipelineLine @goal="goal.score()" />
   </main>
+  <TheFooter />
   <ChatWidget />
   <PenaltyGame v-if="panel === 'penaltys'" />
   <TerminalWindow v-if="panel === 'terminal'" />

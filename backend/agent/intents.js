@@ -643,14 +643,14 @@ const intents = [
     label: { fr: 'Un secret ?', en: 'Any secret?', es: '¿Algún secreto?' },
     next: ['penaltys', 'site', 'assistant'],
     phrases: {
-      fr: ['secret', 'un secret', 'dis moi un secret', 'il y a un secret sur ce site', 'easter egg', 'terminal', 'terminal cache', 'comment ouvrir le terminal', 'la touche du terminal'],
-      en: ['tell me a secret', 'hidden terminal', 'how to open the terminal'],
-      es: ['cuentame un secreto', 'terminal oculto', 'como abrir el terminal'],
+      fr: ['secret', 'un secret', 'dis moi un secret', 'y a des secrets', 'il y a des secrets', 'quelque chose de cache', 'il y a un secret sur ce site', 'easter egg', 'terminal', 'terminal cache', 'comment ouvrir le terminal', 'la touche du terminal'],
+      en: ['tell me a secret', 'are there any secrets', 'hidden terminal', 'how to open the terminal'],
+      es: ['cuentame un secreto', 'hay secretos', 'terminal oculto', 'como abrir el terminal'],
     },
     answers: {
-      fr: ["Il paraît qu'un terminal se cache quelque part sur ce site… Je n'en dirai pas plus : un indice, sa touche est juste sous Échap."],
-      en: ["Rumour has it a terminal is hiding somewhere on this site… One hint: its key is right below Escape."],
-      es: ['Dicen que hay un terminal escondido en algún lugar de este sitio… Una pista: su tecla está justo debajo de Escape.'],
+      fr: ["Il paraît qu'un terminal se cache quelque part sur ce site… Un indice : fermez cette fenêtre et appuyez sur T. Sans clavier, cherchez l'icône à ne pas toucher, en haut de la page."],
+      en: ["Rumour has it a terminal is hiding somewhere on this site… One hint: close this window and press T. No keyboard? Look for the icon you should not touch, at the top of the page."],
+      es: ['Dicen que hay un terminal escondido en algún lugar de este sitio… Una pista: cierre esta ventana y pulse T. ¿Sin teclado? Busque el icono que no hay que tocar, arriba en la página.'],
     },
   },
   {

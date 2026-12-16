@@ -79,6 +79,14 @@ test('tutoie seulement un visiteur qui tutoie', () => {
   assert.match(respond('tu connais son age').reply, /Essaie |Tu voulais/)
 })
 
+test('donne un indice pour le terminal caché', () => {
+  for (const text of ['y a des secrets ?', 'easter egg', 'terminal', 'are there any secrets?', 'hay secretos?']) {
+    const { intent, reply } = respond(text)
+    assert.equal(intent, 'secret', text)
+    assert.match(reply, /\bT\b/)
+  }
+})
+
 test("n'invente pas quand il ne sait pas", () => {
   for (const text of ['quel age a-t-il', 'il a un permis ?', 'il a une copine ?', 'il vote pour qui', 'asdfgh qwerty', '???', '🙂']) {
     assert.notEqual(respond(text).type, 'answer', text)
