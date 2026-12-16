@@ -14,14 +14,62 @@ Portfolio perso très moderne et animé, déployé sur un vrai serveur, pour mon
 - DevOps : Docker + docker-compose, VPS, Caddy (HTTPS), GitHub Actions (build → push → deploy), Uptime Kuma
 
 ## Étapes
-1. Squelette front + back (fait : Vite Vue dans frontend/, Express + cors + dotenv installés dans backend/)
-2. Site animé
-3. Agent chatbot
-4. Terminal + mini-jeu foot
+1. Squelette front + back : fait
+2. Site animé : fait
+3. Agent chatbot : fait (reste les questions cliquables, voir plus bas)
+4. Terminal + mini-jeu foot : à faire
 5. Docker
 6. VPS + domaine + HTTPS
 7. CI/CD
 8. Monitoring
+
+## État actuel (16 décembre 2026)
+Tout est commité en local sur `master`. Aucun dépôt GitHub distant pour l'instant.
+
+Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix frontend` (port 5173, proxy `/api`). Tests : `npm test` dans `backend/`.
+
+### Front (`frontend/src/`)
+- Concept : un pipeline CI/CD dessiné comme un terrain de foot de nuit. Un ballon suit la ligne au scroll, chaque section est un job, il finit au but
+- Sections : Profil, Parcours, Compétences, Projets, Ce site, Contact
+- Contenu à modifier : `data/profile.js` (parcours, avancement), `data/projects.js` (cartes), `data/skills.js` (compo 4-3-3, certification)
+- `PipelineLine.vue` : ligne et ballon ; `StageSection.vue` : arrivée des sections ; `FormationBoard.vue` : compo ; `ChatWidget.vue` et `Avatar.vue` : chat et avatar à 6 expressions
+- Démo jouable du labyrinthe dans `public/demos/labyrinthe/`, vidéo dans `public/projets/`
+
+### Design
+- Fond vert nuit, orange = en cours, vert clair = passé. Polices Archivo et JetBrains Mono hébergées avec le site
+- Tout est arrondi : pilules, cartes, formes organiques. Pas d'angles droits
+- Pas de loader qui tourne : les étapes à venir sont fixes et grisées
+- `prefers-reduced-motion` respecté partout
+
+### Agent maison (`backend/agent/`)
+- Aucune IA externe (Mistral abandonné)
+- `intents.js` : sujets, formulations et réponses FR/EN/ES ; `dictionary.js` : SMS et synonymes ; `matcher.js` : normalisation, Levenshtein, score ; `index.js` : langue, décision, humeur de l'avatar
+- `fiche.md` : source de référence sur moi, non lue par le code. À tenir à jour avec `intents.js`
+- Questions sans réponse : `backend/logs/questions-sans-reponse.jsonl`, sans IP, ignoré par git
+- Limites (`routes/chat.js`) : 20 messages par minute et 200 par jour par IP, 5 000 par jour pour le site, 500 caractères. Compteurs en mémoire
+- `trust proxy` à 1 : le port 3000 ne devra pas être accessible depuis Internet
+
+### Choix pris
+- L'agent parle de moi à la 3e personne, ne donne jamais mon e-mail, la durée du contrat ni la suite de l'alternance
+- Projet confidentiel Oliphant : seulement la phrase du CV
+- Ne rien inventer : seulement ce qui est dans le CV, la fiche ou ce que j'ai dit. Pour un projet de groupe, toujours le préciser, et ne décrire ma part que si je l'ai donnée
+- Certification : « CCNA : Présentation des réseaux » (module ITNv7, pas l'examen complet)
+- Pas de chiffres animés. Mode clair en dernier
+
+## Reste à faire
+1. **Mini-jeux** : terminal caché (touche ²) et penaltys qui débloquent les sections. L'agent y fait déjà allusion
+2. **Formulaire de contact** : route `/api/contact`, envoi vers ma boîte perso avec un service gratuit (Resend ou Brevo, à choisir). Clé et adresse de réception dans `.env`, jamais dans la page ni dans le code. Limite par IP, honeypot, longueur max, confirmation animée. Me dire quel compte créer
+3. **Nouveaux projets**, fichiers dans mon dossier ESGI :
+   - Cisco DEV_Security (en binôme) : `cisco/Rapport_Projet_DEV_Security.pdf`, captures de la topologie. Aucun mot de passe affiché, même sur une capture
+   - Agilité (en groupe) : jeu de rôle « Le Match : V contre Agile », équipe Sprint & Associés, Lean Canvas de TerrainGo (réservation de terrains de foot). `agilite/` ne contient que le sujet et le cours : me demander le support et le canvas
+   - repoaudit : `python/audit-hygiene-depots`, captures des tests et de la CI verte
+   - Linux : `linux/Fiche intervention - Projet Linux.pdf`
+4. **Questions cliquables** : 2 ou 3 questions liées au sujet après chaque réponse, en plus de celles de l'ouverture
+5. **GitHub en double** : « Voir mon GitHub » une fois par carte projet et une fois dans Contact, pas dans chaque réponse du chat (le retirer aussi de l'accueil)
+
+Plus tard : bouton FR / EN, activité GitHub, bandeau « statut live » après la mise en ligne, mode clair.
+
+En attente de ma part : voir `CLAUDE.local.md` (privé, ignoré par git).
 
 ## Façon de travailler
 - On construit ensemble : explique chaque fichier avant de l'écrire, je veux tout comprendre
