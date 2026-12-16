@@ -8,12 +8,19 @@ export const profile = {
   github: 'https://github.com/ili2z78',
 }
 
+// Section Profil, un paragraphe par ligne
+export const about = [
+  "J'ai commencé par construire des applications web. Aujourd'hui, je travaille sur ce qui les amène en production.",
+  "Chez CA-GIP, je suis dans l'équipe CI/CD : GitLab CI, Python et AWS. Mon passé de développeur m'aide à comprendre ceux qui utilisent ces pipelines.",
+]
+
 // Les sections du site, dans l'ordre : ce sont les jobs du pipeline
 export const stages = [
   { id: 'profil', name: 'Profil' },
   { id: 'parcours', name: 'Parcours' },
   { id: 'stack', name: 'Stack' },
-  { id: 'projet', name: 'Projet' },
+  { id: 'projets', name: 'Projets' },
+  { id: 'site', name: 'Ce site' },
   { id: 'contact', name: 'Contact' },
 ]
 
@@ -94,12 +101,12 @@ export const stack = [
 
 // Avancement réel du portfolio : passed | running | pending
 export const roadmap = [
-  { name: 'Squelette', detail: 'Vue, Vite, Express', status: 'passed' },
-  { name: 'Site animé', detail: 'Tailwind, GSAP', status: 'running' },
-  { name: 'Agent chatbot', detail: 'API Mistral', status: 'pending' },
-  { name: 'Terminal et penaltys', detail: 'Mini-jeux', status: 'pending' },
-  { name: 'Conteneurs', detail: 'Docker, Compose', status: 'pending' },
-  { name: 'Mise en ligne', detail: 'VPS, Caddy, HTTPS', status: 'pending' },
-  { name: 'CI/CD', detail: 'GitHub Actions', status: 'pending' },
-  { name: 'Monitoring', detail: 'Uptime Kuma', status: 'pending' },
+  { name: 'Squelette', detail: 'Vue, Vite, Express', icon: 'layers', status: 'passed' },
+  { name: 'Site animé', detail: 'Tailwind, GSAP', icon: 'spark', status: 'passed' },
+  { name: 'Agent chatbot', detail: 'Fait maison, sans IA', icon: 'chat', status: 'running' },
+  { name: 'Terminal et penaltys', detail: 'Mini-jeux', icon: 'gamepad', status: 'pending' },
+  { name: 'Conteneurs', detail: 'Docker, Compose', icon: 'box', status: 'pending' },
+  { name: 'Mise en ligne', detail: 'VPS, Caddy, HTTPS', icon: 'globe', status: 'pending' },
+  { name: 'CI/CD', detail: 'GitHub Actions', icon: 'loop', status: 'pending' },
+  { name: 'Monitoring', detail: 'Uptime Kuma', icon: 'pulse', status: 'pending' },
 ]

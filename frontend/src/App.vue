@@ -1,10 +1,13 @@
 <script setup>
 import { ref } from 'vue'
-import { profile } from './data/profile'
+import { about, profile } from './data/profile'
+import ChatWidget from './components/ChatWidget.vue'
 import ExperienceList from './components/ExperienceList.vue'
 import GoalNet from './components/GoalNet.vue'
 import HeroSection from './components/HeroSection.vue'
+import Icon from './components/Icon.vue'
 import PipelineLine from './components/PipelineLine.vue'
+import ProjectCards from './components/ProjectCards.vue'
 import RoadmapBoard from './components/RoadmapBoard.vue'
 import StackList from './components/StackList.vue'
 import StageSection from './components/StageSection.vue'
@@ -15,37 +18,43 @@ const goal = ref(null)
 
 <template>
   <TheHeader />
-  <main class="relative flow-root overflow-x-clip">
+  <main class="relative isolate flow-root overflow-x-clip">
     <HeroSection />
 
     <StageSection id="profil" title="Du code à la livraison">
       <div class="max-w-2xl space-y-5 text-xl leading-relaxed md:text-2xl md:leading-relaxed">
-        <p>J'ai commencé par construire des applications web. Aujourd'hui, je travaille sur ce qui les amène en production.</p>
-        <p class="text-mist">Chez CA-GIP, je suis dans l'équipe CI/CD : GitLab CI, Python et AWS. Mon passé de développeur m'aide à comprendre ceux qui utilisent ces pipelines.</p>
+        <p v-for="text in about" :key="text">
+          <template v-for="(word, i) in text.split(' ')" :key="i"><span data-word>{{ word }}</span>{{ ' ' }}</template>
+        </p>
       </div>
     </StageSection>
 
-    <StageSection id="parcours" title="Parcours" right>
+    <StageSection id="parcours" title="Parcours" right reveal="slide">
       <ExperienceList />
     </StageSection>
 
-    <StageSection id="stack" title="Mes outils">
+    <StageSection id="stack" title="Mes outils" reveal="pop">
       <StackList />
     </StageSection>
 
-    <StageSection id="projet" title="Ce site est aussi un projet DevOps" right>
+    <StageSection id="projets" title="Projets" right>
+      <ProjectCards />
+    </StageSection>
+
+    <StageSection id="site" title="Ce site est aussi un projet DevOps" reveal="pop">
       <RoadmapBoard />
     </StageSection>
 
-    <StageSection id="contact" title="On en parle ?" class="!mb-16">
+    <StageSection id="contact" title="On en parle ?" right class="!mb-16">
       <p class="max-w-xl text-xl leading-relaxed text-mist">Mon code est sur GitHub, et c'est aussi là qu'on peut me trouver.</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a :href="profile.github" target="_blank" rel="noopener" class="bg-chalk px-6 py-4 font-semibold text-pitch transition-colors hover:bg-run">Voir mon GitHub</a>
-        <a href="/cv.pdf" download="CV-Ilian-Arichi.pdf" class="border border-mist/50 px-6 py-4 font-semibold transition-colors hover:border-chalk">Télécharger mon CV</a>
+        <a :href="profile.github" target="_blank" rel="noopener" class="btn btn-solid"><Icon name="code" class="size-5" />Voir mon GitHub</a>
+        <a href="/cv.pdf" download="CV-Ilian-Arichi.pdf" class="btn btn-line"><Icon name="download" class="size-5" />Télécharger mon CV</a>
       </div>
       <template #after><GoalNet ref="goal" /></template>
     </StageSection>
 
     <PipelineLine @goal="goal.score()" />
   </main>
+  <ChatWidget />
 </template>

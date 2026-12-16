@@ -7,7 +7,8 @@
   --font-mono: 'JetBrains Mono Variable', monospace;
 
   --color-pitch: #0b1e17;
-  --color-turf: #0e241b;
+  --color-turf: #0f271d;
+  --color-leaf: #17382b;
   --color-chalk: #eff4ea;
   --color-mist: #a3b8ab;
   --color-seam: #2b4538;
@@ -22,15 +23,14 @@
     color-scheme: dark;
   }
 
-  /* Bandes de tonte du terrain */
   body {
-    background: repeating-linear-gradient(var(--color-pitch) 0 180px, var(--color-turf) 180px 360px);
     overflow-x: clip;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-run);
     outline-offset: 4px;
+    border-radius: 999px;
   }
 
   ::selection {
@@ -52,4 +52,63 @@
   font-stretch: calc(var(--w) * 1%);
   line-height: 0.95;
   letter-spacing: -0.025em;
+}
+
+/* Briques communes : tout est arrondi */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.5rem;
+  font-weight: 650;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1), background-color 0.2s, border-color 0.2s, color 0.2s;
+  &:hover {
+    transform: translateY(-3px);
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@utility btn-solid {
+  background: var(--color-chalk);
+  color: var(--color-pitch);
+  &:hover {
+    background: var(--color-run);
+  }
+}
+
+@utility btn-line {
+  border: 1.5px solid color-mix(in srgb, var(--color-mist) 50%, transparent);
+  &:hover {
+    border-color: var(--color-run);
+    color: var(--color-run);
+  }
+}
+
+@utility badge {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-pass) 14%, transparent);
+  color: var(--color-pass);
+  padding: 0.3rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+/* Carte : un reflet suit le curseur (--x, --y fournis par le composant) */
+@utility card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2.25rem;
+  background: radial-gradient(22rem circle at var(--x, 50%) var(--y, -40%), #285a45, transparent 70%) var(--color-leaf);
+  transition: transform 0.35s ease-out, box-shadow 0.35s;
+  &:hover {
+    box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.7);
+  }
+}
+
+/* Forme organique, comme un galet */
+@utility blob {
+  border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%;
 }

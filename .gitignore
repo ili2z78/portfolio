@@ -8,6 +8,7 @@ dist/
 !.env.example
 
 # Logs, OS, éditeur
+backend/logs/
 *.log
 .DS_Store
 Thumbs.db

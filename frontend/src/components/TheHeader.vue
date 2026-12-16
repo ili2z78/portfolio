@@ -12,19 +12,19 @@ const current = computed(
 </script>
 
 <template>
-  <header class="fixed inset-x-0 top-0 z-30 border-b border-seam bg-pitch/90 backdrop-blur-sm">
-    <nav aria-label="Sections" class="mx-auto flex h-14 max-w-7xl items-center justify-between px-5 md:px-10">
+  <header class="fixed inset-x-3 top-3 z-30 mx-auto max-w-5xl rounded-full border border-chalk/10 bg-pitch/75 shadow-lg shadow-black/30 backdrop-blur-xl">
+    <nav aria-label="Sections" class="flex h-14 items-center justify-between pr-3 pl-6">
       <a href="#accueil" class="py-2 font-bold">Ilian Arichi</a>
-      <ul class="hidden items-center md:flex">
+      <ul class="hidden items-center lg:flex">
         <li v-for="(stage, i) in stages" :key="stage.id" class="flex items-center">
-          <span v-if="i" class="h-px w-5 bg-seam lg:w-9" />
-          <a :href="`#${stage.id}`" class="flex items-center gap-2 px-2 py-2 text-sm transition-colors hover:text-chalk" :class="statuses[stage.id] === 'pending' ? 'text-mist' : 'text-chalk'">
+          <span v-if="i" class="h-px w-4 bg-seam" />
+          <a :href="`#${stage.id}`" class="flex items-center gap-2 rounded-full px-3 py-2 text-sm transition-colors hover:bg-chalk/10 hover:text-chalk" :class="statuses[stage.id] === 'pending' ? 'text-mist' : 'text-chalk'">
             <StatusIcon :status="statuses[stage.id]" class="size-4" />
             {{ stage.name }}
           </a>
         </li>
       </ul>
-      <a :href="`#${current.id}`" class="flex items-center gap-2 py-2 text-sm md:hidden">
+      <a :href="`#${current.id}`" class="flex items-center gap-2 rounded-full px-3 py-2 text-sm lg:hidden">
         <StatusIcon :status="statuses[current.id]" class="size-4" />
         {{ current.name }}
       </a>

@@ -46,13 +46,15 @@ onBeforeUnmount(() => ctx?.revert())
       </span>
     </h1>
 
+    <div data-shape class="blob pointer-events-none absolute right-[4%] -bottom-10 -z-10 aspect-square w-[min(34rem,90vw)] bg-turf" aria-hidden="true" />
+
     <div class="grid items-end gap-8 md:grid-cols-[1.4fr_1fr]">
       <div class="relative z-10 max-w-xl">
         <p data-intro class="text-2xl leading-snug font-semibold text-balance md:text-3xl">{{ profile.tagline }}</p>
         <p data-intro class="mt-4 leading-relaxed text-mist">{{ profile.intro }}</p>
         <div data-intro class="mt-7 flex flex-wrap gap-3">
-          <a href="#profil" class="bg-chalk px-5 py-3 font-semibold text-pitch transition-colors hover:bg-run">Lancer le pipeline</a>
-          <a :href="profile.github" target="_blank" rel="noopener" class="border border-mist/50 px-5 py-3 font-semibold transition-colors hover:border-chalk">GitHub</a>
+          <a href="#profil" class="btn btn-solid">Lancer le pipeline</a>
+          <a :href="profile.github" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
         </div>
       </div>
 

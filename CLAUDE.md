@@ -9,7 +9,7 @@
 Portfolio perso très moderne et animé, déployé sur un vrai serveur, pour montrer mes compétences DevOps.
 - Front : Vue 3 + Vite, Tailwind, GSAP
 - Back : Node/Express
-- Agent chatbot centré sur moi : fiche perso + règles, LLM via l'API Mistral, clé côté serveur, limite de messages
+- Agent chatbot centré sur moi, fait maison et sans IA externe : intentions et réponses écrites à la main (FR/EN/ES), recherche tolérante aux fautes, limite de messages, log des questions sans réponse
 - Jeux : terminal caché (touche ²) + mini-jeu de penaltys qui débloque les sections
 - DevOps : Docker + docker-compose, VPS, Caddy (HTTPS), GitHub Actions (build → push → deploy), Uptime Kuma
 
