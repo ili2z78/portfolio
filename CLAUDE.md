@@ -10,21 +10,21 @@ Portfolio perso très moderne et animé, déployé en ligne, pour montrer mes co
 - Front : Vue 3 + Vite, Tailwind, GSAP
 - Back : Node/Express
 - Agent chatbot centré sur moi, fait maison et sans IA externe : intentions et réponses écrites à la main (FR/EN/ES), recherche tolérante aux fautes, limite de messages, log des questions sans réponse
-- Jeux : terminal caché (touche T ou ², icône dans la barre), penaltys à trois niveaux, « Répare le pipeline »
+- Jeux : menu « Jeux » avec penaltys, mini-match, quiz et « Répare le pipeline ». Un terminal est caché derrière des énigmes : ne jamais en parler sur le site, dans l'agent ni dans le README
 - DevOps : Docker + docker-compose, Caddy en local, Render gratuit en ligne, CI et monitoring avec GitHub Actions
 
 ## Étapes
 1. Squelette front + back : fait
 2. Site animé : fait
 3. Agent chatbot : fait
-4. Terminal + mini-jeu foot : fait
+4. Terminal caché + jeux : fait
 5. Docker : fait
 6. Mise en ligne gratuite : fait sur Render, reste ilian.is-a.dev
 7. CI/CD : CI faite, reste le déploiement seulement si la CI est verte
 8. Monitoring : fait
 
 ## État actuel (16 décembre 2026)
-Site, API, CI et monitoring en place (37 tests du back, jeux testés dans Chrome à la souris, au doigt et au clavier). Mail de contact reçu pour de vrai avec le premier modèle ; le nouveau modèle HTML a été envoyé, à valider dans Gmail.
+Site, API, CI et monitoring en place (37 tests du back, 9 du front, parcours et jeux testés dans Chrome à la souris, au doigt et au clavier). Mail de contact reçu pour de vrai avec le premier modèle ; le nouveau modèle HTML a été envoyé, à valider dans Gmail.
 
 Dépôt public : https://github.com/ili2z78/portfolio, branche `main`. Site en ligne : https://portfolio-ilian-jp46.onrender.com (le nom `portfolio-ilian` était pris). API : https://portfolio-ilian-api.onrender.com
 
@@ -34,7 +34,7 @@ Dépôt public : https://github.com/ili2z78/portfolio, branche `main`. Site en l
 - Ce fichier est public : tout ce qui est privé va dans `CLAUDE.local.md`
 - Commiter seulement quand je le demande. `.vscode/` est ignoré
 
-Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix frontend` (port 5173, proxy `/api`). Tests : `npm test` dans `backend/`. Lint : `npm run lint` dans `backend/` et `frontend/`.
+Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix frontend` (port 5173, proxy `/api`). Tests : `npm test` et lint : `npm run lint`, dans `backend/` et `frontend/`.
 
 ### Front (`frontend/src/`)
 - Concept : un pipeline CI/CD dessiné comme un terrain de foot de nuit. Un ballon suit la ligne au scroll, chaque section est un job, il finit au but
@@ -43,10 +43,13 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - `PipelineLine.vue` : ligne et ballon ; `StageSection.vue` : arrivée des sections ; `FormationBoard.vue` : compo ; `ChatWidget.vue` et `Avatar.vue` : chat et avatar à 6 expressions
 - `ProjectScreen.vue` : écran à onglets des grandes cartes (sorties réelles ou image). Grandes cartes : Neon Labyrinth, repoaudit, DEV_Security, projet Linux, Agilité (`wide`, captures dans `public/projets/agilite/`)
 - GitHub : « Voir le code » sur les cartes qui ont un dépôt, « Voir mon GitHub » dans Contact, nulle part ailleurs sauf si on le demande au chat
-- Jeux : `useGames.js` (fenêtre ouverte, niveaux réussis), `storage.js` (localStorage dans un try/catch), `ModalPanel.vue` (fenêtre commune). Tout le site reste lisible sans jouer
-- Penaltys : `PenaltyGame.vue` (affichage), `composables/penalty.js` (règles du tir), `data/penaltys.js` (réglages des niveaux, anecdotes). 3 buts en 5 tirs. Amateur : anecdotes ; Moyen : compo 4-3-3 (`FormationBoard` avec `compact`) ; Difficile, avec vent : ouvre le terminal. Boutons dans le hero et sous le but
-- « Répare le pipeline » : `PipelineGame.vue`, étapes dans `data/pipeline-game.js`. Ouvert depuis « Ce site » ou avec la commande `pipeline-game`
-- Terminal : `TerminalWindow.vue`, commandes dans `data/commands.js`. T l'ouvre (ignorée dans un champ ou si une fenêtre est ouverte), ² l'ouvre et le ferme. Indices : console, `TheFooter.vue`, agent, info-bulle de l'icône
+- Jeux : liste dans `data/games.js`, menu `GamesMenu.vue` (barre du haut et « Jouer » dans le hero), fenêtre ouverte dans `useGames.js`, `storage.js` (localStorage dans un try/catch), `ModalPanel.vue` (fenêtre commune, `game` ajoute le retour au menu). Tout le site reste lisible sans jouer
+- Penaltys : `PenaltyGame.vue` (affichage), `composables/penalty.js` (règles, robot, score). 5 tirs chacun, arrêt si le score est irrattrapable, puis mort subite. Le robot regarde souvent, mais pas toujours, du côté où il tire
+- Mini-match : `MatchGame.vue` (affichage, commandes), `TouchStick.vue` (joystick), `composables/match.js` (moteur et robot). 60 s. `BOT_SPEED` et `BOT_TACKLE` règlent la difficulté ; les tests simulent 200 matchs
+- Quiz : `QuizGame.vue`, questions dans `data/quiz.js` (la bonne réponse est la première, le jeu mélange). Seulement des infos publiques
+- « Répare le pipeline » : `PipelineGame.vue`, étapes dans `data/pipeline-game.js`. Aussi ouvert depuis « Ce site » et avec la commande `pipeline-game`
+- Terminal caché : `TerminalWindow.vue`, commandes dans `data/commands.js`. Une énigme par section (`RiddleMark.vue`, un point sur la ligne ; `RiddlePanel.vue` ; `data/riddles.js`), chaque réponse donne une lettre, et le code se tape dans « Code ? » en bas (`TheFooter.vue`), puis `SecretReveal.vue` joue la surprise. Aucun raccourci clavier
+- Énigmes : `composables/secret.js` compare des empreintes SHA-256, et la lettre est prise dans la bonne réponse. Réponses et code seulement dans `CLAUDE.local.md`, jamais dans le dépôt (code, tests, commits). Si un texte du site change, vérifier que la réponse s'y lit toujours
 - Aperçu du lien (LinkedIn, WhatsApp, Discord) : balises Open Graph dans `index.html`, image `public/apercu.png` (1200×627)
 - `ContactForm.vue` : formulaire et confirmation animée
 - Démo jouable du labyrinthe dans `public/demos/labyrinthe/`, vidéo dans `public/projets/`
@@ -87,7 +90,7 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - Le back s'endort après 15 min : compteurs et disque repartent de zéro. Questions sans réponse : les lire dans les logs Render
 
 ### GitHub Actions (`.github/workflows/`)
-- `ci.yml`, à chaque push sur `main` et pull request : lint et tests du back, lint et build du front, puis images Docker construites et démarrées
+- `ci.yml`, à chaque push sur `main` et pull request : lint et tests du back, lint, tests et build du front, puis images Docker construites et démarrées
 - `monitoring.yml`, toutes les 6 h : appelle `/api/health` et le site, échoue s'ils ne répondent pas, et GitHub m'envoie un mail
 - GitHub coupe les workflows planifiés après 60 jours sans activité sur le dépôt : les réactiver dans l'onglet Actions
 
