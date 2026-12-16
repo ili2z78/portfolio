@@ -68,8 +68,7 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - Pas de chiffres animés. Mode clair en dernier
 
 ## Reste à faire
-1. **Agilité** : captures des diapos 3, 6 (au mois 12) et 7, à recadrer pour enlever le badge en haut à droite et la barre jaune du bas (prénoms). Puis grande carte avec `views`. La page des slides bloque les navigateurs automatisés : les captures sont à faire à la main
-2. Docker, puis la suite des étapes
+1. Docker, puis la suite des étapes
 
 Plus tard : bouton FR / EN, activité GitHub, bandeau « statut live » après la mise en ligne, mode clair.
 

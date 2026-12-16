@@ -1,6 +1,7 @@
 // Les projets. Ajouter une image ou une vidéo dans public/projets/ puis la citer ici.
 //   video + image  grande carte avec vidéo (image = aperçu avant lecture)
 //   views          grande carte avec des onglets (voir components/ProjectScreen.vue)
+//   wide           la grande carte prend toute la largeur
 //   icon           petite carte avec une icône (voir components/Icon.vue)
 export const projects = [
   {
@@ -78,6 +79,8 @@ export const projects = [
       {
         label: 'Topologie',
         image: '/projets/devsecurity-topologie.webp',
+        size: [698, 424],
+        light: true,
         alt: 'Topologie en étoile sur Packet Tracer : le routeur de Paris relie Rennes, Strasbourg, Nice, Marseille et le fournisseur d’accès à Internet',
       },
       {
@@ -150,7 +153,27 @@ export const projects = [
     context: 'ESGI, en groupe de trois, 2026',
     text: "Une soutenance en jeu de rôle : notre équipe, Sprint & Associés, défend Scrum face à un dirigeant attaché au cycle en V. Avec le Lean Canvas de TerrainGo, une appli de réservation de terrains de foot.",
     tech: ['Scrum', 'Agilité', 'Lean Canvas'],
-    icon: 'whistle',
+    wide: true,
+    views: [
+      {
+        label: 'Le match',
+        image: '/projets/agilite/diapo6.png',
+        size: [1265, 462],
+        alt: "Diapo « Le match, mois par mois » au mois 12 : l'équipe en cycle en V n'a rien en production, l'équipe Scrum a livré 97 % de la valeur",
+      },
+      {
+        label: 'Trois chiffres',
+        image: '/projets/agilite/diapo3.png',
+        size: [1320, 462],
+        alt: 'Diapo « Trois chiffres pour votre prochain comité de direction » : 3,5 fois plus de projets réussis, 64 % de fonctions peu ou jamais utilisées, une première version au mois 3 au lieu du mois 20',
+      },
+      {
+        label: 'Les 4 piliers',
+        image: '/projets/agilite/diapo7.png',
+        size: [1280, 340],
+        alt: "Diapo « Les 4 piliers de l'Agilité » : gestion par la valeur, gestion par les risques, adaptabilité, visibilité",
+      },
+    ],
   },
   {
     name: 'Projet DevOps',

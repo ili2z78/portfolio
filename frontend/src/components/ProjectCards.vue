@@ -48,9 +48,9 @@ onBeforeUnmount(() => observer?.disconnect())
 <template>
   <div ref="root">
     <ul class="grid gap-6 lg:grid-cols-2">
-      <li v-for="project in featured" :key="project.name" data-item>
+      <li v-for="project in featured" :key="project.name" data-item :class="project.wide && 'lg:col-span-2'">
         <article class="card group flex h-full flex-col p-3" @pointermove="tilt" @pointerleave="untilt">
-          <div class="relative overflow-hidden rounded-[1.6rem] bg-black sm:aspect-[16/10]" :class="project.video && 'aspect-[16/10]'">
+          <div class="relative overflow-hidden rounded-[1.6rem] bg-black" :class="[project.video && 'aspect-[16/10]', !project.wide && 'sm:aspect-[16/10]']">
             <video v-if="project.video" :src="project.video" :poster="project.image" :aria-label="project.alt" muted loop playsinline preload="none" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <!-- Captures et sorties réelles, pas des maquettes -->
             <ProjectScreen v-else :views="project.views" />
@@ -73,9 +73,8 @@ onBeforeUnmount(() => observer?.disconnect())
       </li>
     </ul>
 
-    <!-- Cinq cartes : trois puis deux plus larges -->
-    <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
-      <li v-for="(project, i) in others" :key="project.name" data-item :class="i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'">
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2">
+      <li v-for="project in others" :key="project.name" data-item>
         <article class="card group h-full p-6" @pointermove="tilt" @pointerleave="untilt">
           <span class="blob grid size-16 place-items-center bg-seam text-pass transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12">
             <Icon :name="project.icon" class="size-8 transition-transform duration-500 group-hover:-rotate-12" />
