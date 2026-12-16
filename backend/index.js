@@ -32,7 +32,7 @@ app.use(cors({ origin: origins, maxAge: 86400 }))
 // Lit le JSON envoyé dans le corps des requêtes
 app.use(express.json({ limit: '20kb' }))
 
-// Route de santé : servira à Docker et à Uptime Kuma
+// Route de santé : utilisée par Docker, Render et le monitoring
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', uptime: Math.round(process.uptime()) })
 })

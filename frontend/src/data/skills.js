@@ -23,7 +23,7 @@ export const players = [
 ]
 
 export const bench = ['Express', 'MongoDB', 'SQL', 'Git', 'HTML', 'CSS', 'GitHub Actions', 'Packet Tracer']
-export const warmingUp = ['Caddy', 'Uptime Kuma']
+export const warmingUp = ['Caddy', 'Render']
 
 export const certification = {
   title: 'CCNA : Présentation des réseaux',

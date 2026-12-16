@@ -519,9 +519,9 @@ const intents = [
       es: ['este sitio', 'como hizo esta pagina', 'este portfolio'],
     },
     answers: {
-      fr: ['Le front est en Vue 3, Vite, Tailwind et GSAP, le back en Node.js et Express. Le concept : un pipeline CI/CD dessiné comme un terrain de foot, avec une séance de penaltys. Le tout tourne dans des conteneurs Docker. La suite prévue : mise en ligne sur Render, GitHub Actions et Uptime Kuma.'],
-      en: ['The front end uses Vue 3, Vite, Tailwind and GSAP, the back end Node.js and Express. The concept: a CI/CD pipeline drawn as a football pitch, with a penalty shootout. It all runs in Docker containers. Planned next: going live on Render, GitHub Actions and Uptime Kuma.'],
-      es: ['El front está hecho con Vue 3, Vite, Tailwind y GSAP, y el back con Node.js y Express. El concepto: un pipeline CI/CD dibujado como un campo de fútbol, con una tanda de penaltis. Todo funciona en contenedores Docker. Próximos pasos: publicación en Render, GitHub Actions y Uptime Kuma.'],
+      fr: ["Le front est en Vue 3, Vite, Tailwind et GSAP, le back en Node.js et Express. Le concept : un pipeline CI/CD dessiné comme un terrain de foot, avec une séance de penaltys. Il est en ligne sur Render, avec l'API dans un conteneur Docker. GitHub Actions vérifie chaque push et contrôle toutes les 6 heures que le site répond."],
+      en: ['The front end uses Vue 3, Vite, Tailwind and GSAP, the back end Node.js and Express. The concept: a CI/CD pipeline drawn as a football pitch, with a penalty shootout. It is hosted on Render, with the API in a Docker container. GitHub Actions checks every push, and checks every 6 hours that the site is up.'],
+      es: ['El front está hecho con Vue 3, Vite, Tailwind y GSAP, y el back con Node.js y Express. El concepto: un pipeline CI/CD dibujado como un campo de fútbol, con una tanda de penaltis. Está publicado en Render, con la API en un contenedor Docker. GitHub Actions comprueba cada push y, cada 6 horas, que el sitio responde.'],
     },
   },
 

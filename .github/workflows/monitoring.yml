@@ -1,0 +1,35 @@
+# Vérifie toutes les 6 h que le site et l'API répondent.
+# En cas d'échec, GitHub envoie un mail à la dernière personne qui a modifié l'horaire ci-dessous.
+#
+# Attention : GitHub désactive les workflows planifiés d'un dépôt public après 60 jours
+# sans activité. Pour les relancer : onglet Actions > Monitoring > Enable workflow.
+name: Monitoring
+
+on:
+  schedule:
+    - cron: '17 */6 * * *' # heure UTC. Pas à la minute 0 : GitHub y est surchargé
+  workflow_dispatch: # bouton « Run workflow », pour tester à la main
+
+permissions: {}
+
+env:
+  SITE: https://portfolio-ilian-jp46.onrender.com
+  API: https://portfolio-ilian-api.onrender.com
+
+jobs:
+  check:
+    name: Site et API
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # L'API gratuite s'endort : on lui laisse le temps de se réveiller
+      - name: API
+        run: |
+          curl -fsS --max-time 90 --retry 4 --retry-delay 15 --retry-all-errors "$API/api/health" | tee reponse.json
+          grep -q '"status":"ok"' reponse.json
+      # Vérifié même si l'API est tombée
+      - name: Site
+        if: always()
+        run: |
+          curl -fsS --max-time 30 --retry 4 --retry-delay 15 --retry-all-errors -o page.html "$SITE/"
+          grep -q 'id="app"' page.html

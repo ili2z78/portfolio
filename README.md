@@ -17,6 +17,7 @@ L'API est sur une offre gratuite qui s'endort après 15 minutes sans visite : la
 | Conteneurs | Docker, Docker Compose, Caddy |
 | Hébergement | Render (site statique et API en conteneur) |
 | CI | GitHub Actions : lint, tests, build du front et des images Docker |
+| Monitoring | GitHub Actions, toutes les 6 heures |
 
 ## Architecture
 
@@ -78,3 +79,7 @@ Vérifications : `npm test --prefix backend`, et `npm run lint` avec `--prefix b
 - **Secrets** en variables d'environnement, jamais dans le dépôt ni dans les images Docker.
 - Les messages des visiteurs sont échappés avant d'entrer dans l'e-mail, et leur taille est limitée.
 - Le conteneur de l'API tourne avec un utilisateur sans droits d'administration.
+
+## Monitoring
+
+[Un workflow planifié](.github/workflows/monitoring.yml) appelle le site et `/api/health` toutes les 6 heures. S'ils ne répondent pas, il échoue et GitHub envoie un mail. GitHub coupe les workflows planifiés après 60 jours sans activité sur le dépôt : il faut alors le réactiver dans l'onglet Actions.

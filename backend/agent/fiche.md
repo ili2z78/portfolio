@@ -75,8 +75,8 @@
 
 ## Ce site
 - Idée : le portfolio est un pipeline CI/CD dessiné comme un terrain de foot. Un ballon suit la ligne au scroll et finit au but.
-- Déjà en place : front Vue 3, Vite, Tailwind et GSAP ; API Node.js et Express ; cet assistant, codé à la main, sans IA externe ; un formulaire de contact ; un terminal caché (touche T ou ², ou l'icône en haut de la page) et une séance de penaltys ; le tout dans des conteneurs Docker (front, back, Caddy).
-- Prévu, pas encore fait : hébergement gratuit sur Render avec HTTPS, déploiement automatique avec GitHub Actions, monitoring avec Uptime Kuma.
+- Déjà en place : front Vue 3, Vite, Tailwind et GSAP ; API Node.js et Express ; cet assistant, codé à la main, sans IA externe ; un formulaire de contact ; un terminal caché (touche T ou ², ou l'icône en haut de la page) et deux mini-jeux (une séance de penaltys à trois niveaux et « Répare le pipeline ») ; des conteneurs Docker en local (front, back, Caddy) ; l'hébergement gratuit sur Render en HTTPS ; une CI GitHub Actions à chaque push (lint, tests, build, images Docker) ; un contrôle du site et de l'API toutes les 6 heures.
+- Prévu, pas encore fait : l'adresse ilian.is-a.dev, un déploiement seulement quand la CI est verte.
 
 ## Contact
 - Formulaire dans la section Contact du site.

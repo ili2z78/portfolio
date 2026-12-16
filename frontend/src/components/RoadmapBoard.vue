@@ -19,7 +19,7 @@ onMounted(async () => {
 
 <template>
   <p class="max-w-2xl text-lg leading-relaxed text-mist">
-    Un front Vue, une API Express, le tout dans des conteneurs Docker, et bientôt un déploiement automatique. Voici où en est la construction.
+    Un front Vue, une API Express, le tout dans des conteneurs Docker, vérifié par une CI à chaque push et surveillé jour et nuit. Voici comment il a été construit.
   </p>
   <ol class="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
     <li v-for="step in roadmap" :key="step.name" data-item>
