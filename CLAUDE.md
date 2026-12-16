@@ -10,8 +10,8 @@ Portfolio perso très moderne et animé, déployé en ligne, pour montrer mes co
 - Front : Vue 3 + Vite, Tailwind, GSAP
 - Back : Node/Express
 - Agent chatbot centré sur moi, fait maison et sans IA externe : intentions et réponses écrites à la main (FR/EN/ES), recherche tolérante aux fautes, limite de messages, log des questions sans réponse
-- Jeux : terminal caché (touche ²) + mini-jeu de penaltys qui débloque les sections
-- DevOps : Docker + docker-compose, Caddy en local, Render gratuit en ligne, GitHub Actions, Uptime Kuma
+- Jeux : terminal caché (touche T ou ², icône dans la barre), penaltys à trois niveaux, « Répare le pipeline »
+- DevOps : Docker + docker-compose, Caddy en local, Render gratuit en ligne, CI et monitoring avec GitHub Actions
 
 ## Étapes
 1. Squelette front + back : fait
@@ -19,12 +19,12 @@ Portfolio perso très moderne et animé, déployé en ligne, pour montrer mes co
 3. Agent chatbot : fait
 4. Terminal + mini-jeu foot : fait
 5. Docker : fait
-6. Mise en ligne gratuite (Render + ilian.is-a.dev) : en cours
-7. CI/CD
-8. Monitoring
+6. Mise en ligne gratuite : fait sur Render, reste ilian.is-a.dev
+7. CI/CD : CI faite, reste le déploiement seulement si la CI est verte
+8. Monitoring : fait
 
 ## État actuel (16 décembre 2026)
-Étapes 1 à 5 finies et testées (36 tests du back, parcours du site dans Chrome sur ordinateur et mobile). Mail de contact reçu pour de vrai avec le premier modèle ; le nouveau modèle HTML a été envoyé, à valider dans Gmail.
+Site, API, CI et monitoring en place (37 tests du back, jeux testés dans Chrome à la souris, au doigt et au clavier). Mail de contact reçu pour de vrai avec le premier modèle ; le nouveau modèle HTML a été envoyé, à valider dans Gmail.
 
 Dépôt public : https://github.com/ili2z78/portfolio, branche `main`. Site en ligne : https://portfolio-ilian-jp46.onrender.com (le nom `portfolio-ilian` était pris). API : https://portfolio-ilian-api.onrender.com
 
@@ -34,7 +34,7 @@ Dépôt public : https://github.com/ili2z78/portfolio, branche `main`. Site en l
 - Ce fichier est public : tout ce qui est privé va dans `CLAUDE.local.md`
 - Commiter seulement quand je le demande. `.vscode/` est ignoré
 
-Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix frontend` (port 5173, proxy `/api`). Tests : `npm test` dans `backend/`.
+Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix frontend` (port 5173, proxy `/api`). Tests : `npm test` dans `backend/`. Lint : `npm run lint` dans `backend/` et `frontend/`.
 
 ### Front (`frontend/src/`)
 - Concept : un pipeline CI/CD dessiné comme un terrain de foot de nuit. Un ballon suit la ligne au scroll, chaque section est un job, il finit au but
@@ -43,7 +43,11 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - `PipelineLine.vue` : ligne et ballon ; `StageSection.vue` : arrivée des sections ; `FormationBoard.vue` : compo ; `ChatWidget.vue` et `Avatar.vue` : chat et avatar à 6 expressions
 - `ProjectScreen.vue` : écran à onglets des grandes cartes (sorties réelles ou image). Grandes cartes : Neon Labyrinth, repoaudit, DEV_Security, projet Linux, Agilité (`wide`, captures dans `public/projets/agilite/`)
 - GitHub : « Voir le code » sur les cartes qui ont un dépôt, « Voir mon GitHub » dans Contact, nulle part ailleurs sauf si on le demande au chat
-- Jeux : `useGames.js` (état partagé), `ModalPanel.vue` (fenêtre commune), `PenaltyGame.vue`, `TerminalWindow.vue`, commandes dans `data/commands.js`. Chaque but débloque une section et une anecdote (`bonuses` dans `profile.js`), mais tout le site reste lisible sans jouer
+- Jeux : `useGames.js` (fenêtre ouverte, niveaux réussis), `storage.js` (localStorage dans un try/catch), `ModalPanel.vue` (fenêtre commune). Tout le site reste lisible sans jouer
+- Penaltys : `PenaltyGame.vue` (affichage), `composables/penalty.js` (règles du tir), `data/penaltys.js` (réglages des niveaux, anecdotes). 3 buts en 5 tirs. Amateur : anecdotes ; Moyen : compo 4-3-3 (`FormationBoard` avec `compact`) ; Difficile, avec vent : ouvre le terminal. Boutons dans le hero et sous le but
+- « Répare le pipeline » : `PipelineGame.vue`, étapes dans `data/pipeline-game.js`. Ouvert depuis « Ce site » ou avec la commande `pipeline-game`
+- Terminal : `TerminalWindow.vue`, commandes dans `data/commands.js`. T l'ouvre (ignorée dans un champ ou si une fenêtre est ouverte), ² l'ouvre et le ferme. Indices : console, `TheFooter.vue`, agent, info-bulle de l'icône
+- Aperçu du lien (LinkedIn, WhatsApp, Discord) : balises Open Graph dans `index.html`, image `public/apercu.png` (1200×627)
 - `ContactForm.vue` : formulaire et confirmation animée
 - Démo jouable du labyrinthe dans `public/demos/labyrinthe/`, vidéo dans `public/projets/`
 
@@ -82,6 +86,11 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - `TRUST_PROXY` : 1 par défaut (local), 3 sur Render, valeur lue dans les logs (`Proxys : N adresse(s)`)
 - Le back s'endort après 15 min : compteurs et disque repartent de zéro. Questions sans réponse : les lire dans les logs Render
 
+### GitHub Actions (`.github/workflows/`)
+- `ci.yml`, à chaque push sur `main` et pull request : lint et tests du back, lint et build du front, puis images Docker construites et démarrées
+- `monitoring.yml`, toutes les 6 h : appelle `/api/health` et le site, échoue s'ils ne répondent pas, et GitHub m'envoie un mail
+- GitHub coupe les workflows planifiés après 60 jours sans activité sur le dépôt : les réactiver dans l'onglet Actions
+
 ### Choix pris
 - L'agent parle de moi à la 3e personne, ne donne jamais mon e-mail, la durée du contrat ni la suite de l'alternance
 - Projet confidentiel Oliphant : seulement la phrase du CV
@@ -92,19 +101,15 @@ Lancer : `npm run dev --prefix backend` (port 3000) et `npm run dev --prefix fro
 - Pas de chiffres animés. Mode clair en dernier
 
 ## Reste à faire
-1. **Render** : compte avec GitHub, offre Hobby, New > Blueprint, dépôt `portfolio`. Si une carte bancaire est demandée, s'arrêter
-   - `RESEND_API_KEY` et `CONTACT_TO` : copiés depuis `backend/.env`
-   - `FRONTEND_URL` : `https://portfolio-ilian-jp46.onrender.com,https://ilian.is-a.dev`
-   - `VITE_API_URL` : `https://portfolio-ilian-api.onrender.com`
-   - Vérifier que l'API est en Free. Si un nom était pris, corriger les adresses et redéployer les deux services
-2. **`TRUST_PROXY`** : fait, 3 dans `render.yaml`. Vérifier dans les logs, après redéploiement, que `TRUST_PROXY vaut 3`
-3. **Tester en ligne** : réveil du back, chat, formulaire, jeux
-4. **ilian.is-a.dev** : nom libre le 16 décembre. Ajouter le domaine dans Render (site statique), puis pull request avec `domains/ilian.json` : `owner.username` et un `CNAME` vers le site statique, sans mon e-mail. Leur règlement interdit les demandes générées par IA : je l'écris moi-même
-5. **Textes** une fois en ligne : « Mise en ligne » en `passed` dans `profile.js`, réponses « site » dans `intents.js`, `fiche.md`
-6. **CI/CD** avec GitHub Actions (tests, build), puis déploiement seulement si la CI est verte (`autoDeployTrigger: checksPass` dans `render.yaml`)
-7. **Monitoring** avec Uptime Kuma : il lui faut une machine allumée, trouver une solution gratuite
+1. **`TRUST_PROXY`** : vérifier dans les logs de l'API, après redéploiement, que `TRUST_PROXY vaut 3`
+2. **Tester en ligne** : réveil du back, chat, formulaire, jeux
+3. **Aperçu du lien** : le vérifier avec LinkedIn Post Inspector
+4. **ilian.is-a.dev** : nom libre le 16 décembre. Ajouter le domaine dans Render (site statique), puis pull request avec `domains/ilian.json` : `owner.username` et un `CNAME` vers le site statique, sans mon e-mail. Leur règlement interdit les demandes générées par IA : je l'écris moi-même. Ensuite, changer les adresses dans `index.html` (Open Graph), `monitoring.yml` et le README
+5. **Déployer seulement si la CI est verte** : `autoDeployTrigger: checksPass` dans `render.yaml`
 
-Plus tard : bouton FR / EN, activité GitHub, bandeau « statut live » après la mise en ligne, mode clair.
+Variables à remplir dans Render : `RESEND_API_KEY`, `CONTACT_TO`, `FRONTEND_URL` (`https://portfolio-ilian-jp46.onrender.com,https://ilian.is-a.dev`), `VITE_API_URL` (`https://portfolio-ilian-api.onrender.com`).
+
+Plus tard : bouton FR / EN, activité GitHub, bandeau « statut live », mode clair.
 
 En attente de ma part : voir `CLAUDE.local.md` (privé, ignoré par git).
 
